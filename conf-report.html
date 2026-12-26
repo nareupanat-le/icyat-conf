@@ -638,7 +638,7 @@
         ['Dr. / Lecturer', profile['Dr. / Lecturer'] || 0, '#4A7454', String(profile['Dr. / Lecturer'] || 0)],
         ['Student / Other', profile['Student / Other'] || 0, '#A59789', String(profile['Student / Other'] || 0)]
       ];
-      const maxCount = Math.max(...distribution.map(d => d.count), 10);
+      const maxCount = Math.max(...Object.values(profile).map(v => Number(v) || 0), 5);
       const dt = google.visualization.arrayToDataTable(rows);
       const opts = {
         legend: { position: 'none' },
