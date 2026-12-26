@@ -5,7 +5,7 @@
     "year": 2027,
     "host": "Kasetsart University, Sriracha Campus",
     "location": "Chonburi, Thailand",
-    "dates": "",
+    "dates": "May 5-7, 2027",
     "url": "https://icyat2027.sci.src.ku.ac.th"
   },
   "editions": [
@@ -14,7 +14,9 @@
       "year": 2026,
       "series": "ICYAT",
       "reportKey": "ICYAT 2026",
-      "hosts": ["Mahasarakham University"],
+      "hosts": [
+        "Mahasarakham University"
+      ],
       "hostDisplay": "Mahasarakham University",
       "location": "Maha Sarakham, Thailand",
       "dates": "March 25–27, 2026",
@@ -27,7 +29,9 @@
       "year": 2025,
       "series": "ICYAT",
       "reportKey": "ICYAT 2025",
-      "hosts": ["Silpakorn University"],
+      "hosts": [
+        "Silpakorn University"
+      ],
       "hostDisplay": "Silpakorn University (Sanam Chandra Palace Campus)",
       "location": "Nakhon Pathom, Thailand",
       "dates": "May 14–16, 2025",
@@ -40,7 +44,9 @@
       "year": 2024,
       "series": "ICYAT",
       "reportKey": "ICYAT 2024",
-      "hosts": ["Rajamangala University of Technology Isan, Khon Kaen Campus"],
+      "hosts": [
+        "Rajamangala University of Technology Isan, Khon Kaen Campus"
+      ],
       "hostDisplay": "Rajamangala University of Technology Isan, Khon Kaen Campus",
       "location": "Khon Kaen, Thailand",
       "dates": "March 21–23, 2024",
@@ -53,7 +59,9 @@
       "year": 2023,
       "series": "ICYAT",
       "reportKey": "ICYAT 2023",
-      "hosts": ["Maejo University"],
+      "hosts": [
+        "Maejo University"
+      ],
       "hostDisplay": "Maejo University",
       "location": "Chiang Mai, Thailand",
       "dates": "March 24–25, 2023",
@@ -66,7 +74,9 @@
       "year": 2019,
       "series": "ICYAT",
       "reportKey": null,
-      "hosts": ["Chiang Mai University"],
+      "hosts": [
+        "Chiang Mai University"
+      ],
       "hostDisplay": "Chiang Mai University",
       "location": "Chiang Mai, Thailand",
       "dates": "November 19–21, 2019",
@@ -79,7 +89,9 @@
       "year": 2018,
       "series": "CYAT",
       "reportKey": "CYAT 2018",
-      "hosts": ["Mahasarakham University"],
+      "hosts": [
+        "Mahasarakham University"
+      ],
       "hostDisplay": "Mahasarakham University",
       "location": "Maha Sarakham, Thailand",
       "dates": "November 13–15, 2018",
@@ -92,7 +104,9 @@
       "year": 2017,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Silpakorn University"],
+      "hosts": [
+        "Silpakorn University"
+      ],
       "hostDisplay": "Silpakorn University (Sanam Chandra Palace Campus)",
       "location": "Nakhon Pathom, Thailand",
       "dates": "December 6–8, 2017",
@@ -105,7 +119,9 @@
       "year": 2016,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Rajamangala University of Technology Isan, Khon Kaen Campus"],
+      "hosts": [
+        "Rajamangala University of Technology Isan, Khon Kaen Campus"
+      ],
       "hostDisplay": "Rajamangala University of Technology Isan, Khon Kaen Campus",
       "location": "Khon Kaen, Thailand",
       "dates": "August 24–26, 2016",
@@ -118,7 +134,10 @@
       "year": 2014,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Khon Kaen University", "Udon Thani Rajabhat University"],
+      "hosts": [
+        "Khon Kaen University",
+        "Udon Thani Rajabhat University"
+      ],
       "hostDisplay": "Khon Kaen University & Udon Thani Rajabhat University",
       "location": "Khon Kaen & Udon Thani, Thailand",
       "dates": "",
@@ -131,7 +150,9 @@
       "year": 2013,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Chiang Mai University"],
+      "hosts": [
+        "Chiang Mai University"
+      ],
       "hostDisplay": "Chiang Mai University",
       "location": "Chiang Mai, Thailand",
       "dates": "",
@@ -144,7 +165,9 @@
       "year": 2012,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Rajamangala University of Technology Isan, Khon Kaen Campus"],
+      "hosts": [
+        "Rajamangala University of Technology Isan, Khon Kaen Campus"
+      ],
       "hostDisplay": "Rajamangala University of Technology Isan, Khon Kaen Campus",
       "location": "Khon Kaen, Thailand",
       "dates": "",
@@ -157,7 +180,9 @@
       "year": 2011,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Khon Kaen University"],
+      "hosts": [
+        "Khon Kaen University"
+      ],
       "hostDisplay": "Khon Kaen University",
       "location": "Khon Kaen, Thailand",
       "dates": "",
@@ -170,7 +195,9 @@
       "year": 2009,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Maejo University"],
+      "hosts": [
+        "Maejo University"
+      ],
       "hostDisplay": "Maejo University",
       "location": "Chiang Mai, Thailand",
       "dates": "",
@@ -183,7 +210,9 @@
       "year": 2008,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Silpakorn University"],
+      "hosts": [
+        "Silpakorn University"
+      ],
       "hostDisplay": "Silpakorn University",
       "location": "Nakhon Pathom, Thailand",
       "dates": "",
@@ -196,7 +225,10 @@
       "year": 2002,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Chiang Mai University", "Maejo University"],
+      "hosts": [
+        "Chiang Mai University",
+        "Maejo University"
+      ],
       "hostDisplay": "Chiang Mai University & Maejo University",
       "location": "Chiang Mai, Thailand",
       "dates": "",
@@ -209,7 +241,9 @@
       "year": 2001,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Khon Kaen University"],
+      "hosts": [
+        "Khon Kaen University"
+      ],
       "hostDisplay": "Khon Kaen University",
       "location": "Khon Kaen, Thailand",
       "dates": "",
@@ -222,7 +256,9 @@
       "year": 2000,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Khon Kaen University"],
+      "hosts": [
+        "Khon Kaen University"
+      ],
       "hostDisplay": "Khon Kaen University",
       "location": "Khon Kaen, Thailand",
       "dates": "",
@@ -235,7 +271,9 @@
       "year": 1997,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Chiang Mai University"],
+      "hosts": [
+        "Chiang Mai University"
+      ],
       "hostDisplay": "Chiang Mai University",
       "location": "Chiang Mai, Thailand",
       "dates": "",
@@ -248,7 +286,9 @@
       "year": 1996,
       "series": "CYAT",
       "reportKey": null,
-      "hosts": ["Khon Kaen University"],
+      "hosts": [
+        "Khon Kaen University"
+      ],
       "hostDisplay": "Khon Kaen University",
       "location": "Khon Kaen, Thailand",
       "dates": "",
@@ -259,36 +299,114 @@
   ],
   "committees": {
     "advisory": [
-      { "name": "Srichan Arworn", "affiliation": "Chiang Mai University" },
-      { "name": "Saofee Busaman", "affiliation": "Prince of Songkla University, Pattani Campus" },
-      { "name": "Thawhat Changphas", "affiliation": "Khon Kaen University" },
-      { "name": "Prakit Jampachon", "affiliation": "Khon Kaen University" },
-      { "name": "Sorasak Leeratanavalee", "affiliation": "Chiang Mai University" },
-      { "name": "Somsak Lekkoksung", "affiliation": "Rajamangala University of Technology Isan, Khon Kaen Campus" },
-      { "name": "Bundit Pibaljommee", "affiliation": "Khon Kaen University" },
-      { "name": "Tiang Poomsa-ard", "affiliation": "Khon Kaen University" },
-      { "name": "Chaweewan Rattanaprasert", "affiliation": "Silpakorn University, Sanam Chandra Palace Campus" },
-      { "name": "Kittisak Saengsura", "affiliation": "Mahasarakham University" },
-      { "name": "Somneuk Worawiset", "affiliation": "Khon Kaen University" }
+      {
+        "name": "Srichan Arworn",
+        "affiliation": "Chiang Mai University"
+      },
+      {
+        "name": "Saofee Busaman",
+        "affiliation": "Prince of Songkla University, Pattani Campus"
+      },
+      {
+        "name": "Thawhat Changphas",
+        "affiliation": "Khon Kaen University"
+      },
+      {
+        "name": "Prakit Jampachon",
+        "affiliation": "Khon Kaen University"
+      },
+      {
+        "name": "Sorasak Leeratanavalee",
+        "affiliation": "Chiang Mai University"
+      },
+      {
+        "name": "Somsak Lekkoksung",
+        "affiliation": "Rajamangala University of Technology Isan, Khon Kaen Campus"
+      },
+      {
+        "name": "Bundit Pibaljommee",
+        "affiliation": "Khon Kaen University"
+      },
+      {
+        "name": "Tiang Poomsa-ard",
+        "affiliation": "Khon Kaen University"
+      },
+      {
+        "name": "Chaweewan Rattanaprasert",
+        "affiliation": "Silpakorn University, Sanam Chandra Palace Campus"
+      },
+      {
+        "name": "Kittisak Saengsura",
+        "affiliation": "Mahasarakham University"
+      },
+      {
+        "name": "Somneuk Worawiset",
+        "affiliation": "Khon Kaen University"
+      }
     ],
     "international": [
-      { "name": "Klaus Denecke", "affiliation": "University of Potsdam, Germany" },
-      { "name": "Michiro Kondo", "affiliation": "Tokyo Denki University, Japan" },
-      { "name": "Erkko Lehtonen", "affiliation": "Khalifa University, United Arab Emirates" },
-      { "name": "Josef Šlapal", "affiliation": "Brno University of Technology, Czechia" },
-      { "name": "Akihiro Yamamura", "affiliation": "Akita University, Japan" }
+      {
+        "name": "Klaus Denecke",
+        "affiliation": "University of Potsdam, Germany"
+      },
+      {
+        "name": "Michiro Kondo",
+        "affiliation": "Tokyo Denki University, Japan"
+      },
+      {
+        "name": "Erkko Lehtonen",
+        "affiliation": "Khalifa University, United Arab Emirates"
+      },
+      {
+        "name": "Josef Šlapal",
+        "affiliation": "Brno University of Technology, Czechia"
+      },
+      {
+        "name": "Akihiro Yamamura",
+        "affiliation": "Akita University, Japan"
+      }
     ],
     "academic": [
-      { "name": "Nagornchat Chansuriya", "affiliation": "King Mongkut’s University of Technology North Bangkok, Rayong Campus" },
-      { "name": "Thodsaporn Kumduang", "affiliation": "Rajamangala University of Technology Rattanakosin" },
-      { "name": "Nareupanat Lekkoksung", "affiliation": "Rajamangala University of Technology Isan, Khon Kaen Campus" },
-      { "name": "Panuwat Luangchaisri", "affiliation": "Khon Kaen University" },
-      { "name": "Warud Nakhasen", "affiliation": "Mahasarakham University" },
-      { "name": "Anak Nongmanee", "affiliation": "Surat Thani Rajabhat University" },
-      { "name": "Pakorn Palakawong na Ayutthaya", "affiliation": "Khon Kaen University" },
-      { "name": "Thanakorn Prinyasart", "affiliation": "Silpakorn University, Sanam Chandra Palace Campus" },
-      { "name": "Kittisak Tinpun", "affiliation": "Prince of Songkla University, Pattani Campus" },
-      { "name": "Khwancheewa Wattanatripop", "affiliation": "Rajamangala University of Technology Lanna" }
+      {
+        "name": "Nagornchat Chansuriya",
+        "affiliation": "King Mongkut’s University of Technology North Bangkok, Rayong Campus"
+      },
+      {
+        "name": "Thodsaporn Kumduang",
+        "affiliation": "Rajamangala University of Technology Rattanakosin"
+      },
+      {
+        "name": "Nareupanat Lekkoksung",
+        "affiliation": "Rajamangala University of Technology Isan, Khon Kaen Campus"
+      },
+      {
+        "name": "Panuwat Luangchaisri",
+        "affiliation": "Khon Kaen University"
+      },
+      {
+        "name": "Warud Nakhasen",
+        "affiliation": "Mahasarakham University"
+      },
+      {
+        "name": "Anak Nongmanee",
+        "affiliation": "Surat Thani Rajabhat University"
+      },
+      {
+        "name": "Pakorn Palakawong na Ayutthaya",
+        "affiliation": "Khon Kaen University"
+      },
+      {
+        "name": "Thanakorn Prinyasart",
+        "affiliation": "Silpakorn University, Sanam Chandra Palace Campus"
+      },
+      {
+        "name": "Kittisak Tinpun",
+        "affiliation": "Prince of Songkla University, Pattani Campus"
+      },
+      {
+        "name": "Khwancheewa Wattanatripop",
+        "affiliation": "Rajamangala University of Technology Lanna"
+      }
     ]
   }
 }
