@@ -1,0 +1,640 @@
+{
+  "meta": {
+    "coverage": "CYAT 2018 & ICYAT 2023–2026",
+    "note": "Country counts reflect institutional affiliation. Records for CYAT/ICYAT 1996–2017 and ICYAT 2019 are not yet digitized.",
+    "years": [
+      "CYAT 2018",
+      "ICYAT 2023",
+      "ICYAT 2024",
+      "ICYAT 2025",
+      "ICYAT 2026"
+    ],
+    "generatedAt": "2026-12-26"
+  },
+  "overview": {
+    "presentations": 109,
+    "attendees": 159,
+    "countries": 9,
+    "countryNames": [
+      "Czechia",
+      "Germany",
+      "India",
+      "Indonesia",
+      "Japan",
+      "Philippines",
+      "South Korea",
+      "Thailand",
+      "United Arab Emirates"
+    ],
+    "institutions": 38,
+    "status": {
+      "Student": 56,
+      "Faculty & Researchers": 187,
+      "Keynote & Invited": 25
+    },
+    "role": {
+      "Presenter": 109,
+      "Attendee": 159
+    },
+    "academicProfile": {
+      "Prof.": 21,
+      "Assoc. Prof.": 51,
+      "Asst. Prof.": 93,
+      "Dr. / Lecturer": 24,
+      "Student / Other": 79
+    },
+    "topInstitutions": [
+      {
+        "name": "Khon Kaen University",
+        "count": 61
+      },
+      {
+        "name": "Silpakorn University, Sanam Chandra Palace Campus",
+        "count": 32
+      },
+      {
+        "name": "Mahasarakham University",
+        "count": 28
+      },
+      {
+        "name": "Rajamangala University of Technology Isan, Khon Kaen Campus",
+        "count": 25
+      },
+      {
+        "name": "Chiang Mai University",
+        "count": 16
+      },
+      {
+        "name": "Prince of Songkla University, Pattani Campus",
+        "count": 9
+      },
+      {
+        "name": "Maejo University",
+        "count": 8
+      },
+      {
+        "name": "Rajamangala University of Technology Lanna",
+        "count": 7
+      },
+      {
+        "name": "Udon Thani Rajabhat University",
+        "count": 6
+      },
+      {
+        "name": "University of Phayao",
+        "count": 5
+      }
+    ],
+    "totalAttendances": 268,
+    "uniqueParticipants": 141,
+    "retention": {
+      "oneTime": 80,
+      "returning": 61
+    },
+    "trend": [
+      {
+        "year": "CYAT 2018",
+        "presenters": 22,
+        "attendees": 31,
+        "total": 53
+      },
+      {
+        "year": "ICYAT 2023",
+        "presenters": 19,
+        "attendees": 35,
+        "total": 54
+      },
+      {
+        "year": "ICYAT 2024",
+        "presenters": 24,
+        "attendees": 38,
+        "total": 62
+      },
+      {
+        "year": "ICYAT 2025",
+        "presenters": 20,
+        "attendees": 29,
+        "total": 49
+      },
+      {
+        "year": "ICYAT 2026",
+        "presenters": 24,
+        "attendees": 26,
+        "total": 50
+      }
+    ]
+  },
+  "byYear": {
+    "CYAT 2018": {
+      "totalParticipants": 53,
+      "presentations": 22,
+      "attendees": 31,
+      "countries": 2,
+      "countryNames": [
+        "Germany",
+        "Thailand"
+      ],
+      "institutions": 13,
+      "status": {
+        "Student": 19,
+        "Faculty & Researchers": 31,
+        "Keynote & Invited": 3
+      },
+      "role": {
+        "Presenter": 22,
+        "Attendee": 31
+      },
+      "academicProfile": {
+        "Prof.": 2,
+        "Assoc. Prof.": 4,
+        "Asst. Prof.": 12,
+        "Dr. / Lecturer": 0,
+        "Student / Other": 35
+      },
+      "topInstitutions": [
+        {
+          "name": "Khon Kaen University",
+          "count": 17
+        },
+        {
+          "name": "Rajamangala University of Technology Isan, Khon Kaen Campus",
+          "count": 8
+        },
+        {
+          "name": "Chiang Mai University",
+          "count": 6
+        },
+        {
+          "name": "Silpakorn University, Sanam Chandra Palace Campus",
+          "count": 5
+        },
+        {
+          "name": "Mahasarakham University",
+          "count": 4
+        },
+        {
+          "name": "Udon Thani Rajabhat University",
+          "count": 3
+        },
+        {
+          "name": "Mahasarakham Rajabhat University",
+          "count": 2
+        },
+        {
+          "name": "Prince of Songkla University, Pattani Campus",
+          "count": 2
+        }
+      ],
+      "keynotes": [
+        {
+          "prefix": "Prof.",
+          "name": "Klaus Denecke",
+          "affiliation": "University of Potsdam",
+          "countryCode": "DEU",
+          "countryName": "Germany"
+        },
+        {
+          "prefix": "Assoc. Prof.",
+          "name": "Tiang Poomsa-ard",
+          "affiliation": "Khon Kaen University",
+          "countryCode": "THA",
+          "countryName": "Thailand"
+        },
+        {
+          "prefix": "Prof.",
+          "name": "Chawewan Ratanaprasert",
+          "affiliation": "Silpakorn University, Sanam Chandra Palace Campus",
+          "countryCode": "THA",
+          "countryName": "Thailand"
+        }
+      ],
+      "invitedSpeakers": []
+    },
+    "ICYAT 2023": {
+      "totalParticipants": 54,
+      "presentations": 19,
+      "attendees": 35,
+      "countries": 4,
+      "countryNames": [
+        "Czechia",
+        "Japan",
+        "Thailand",
+        "United Arab Emirates"
+      ],
+      "institutions": 21,
+      "status": {
+        "Student": 8,
+        "Faculty & Researchers": 40,
+        "Keynote & Invited": 6
+      },
+      "role": {
+        "Presenter": 19,
+        "Attendee": 35
+      },
+      "academicProfile": {
+        "Prof.": 5,
+        "Assoc. Prof.": 12,
+        "Asst. Prof.": 18,
+        "Dr. / Lecturer": 10,
+        "Student / Other": 9
+      },
+      "topInstitutions": [
+        {
+          "name": "Khon Kaen University",
+          "count": 8
+        },
+        {
+          "name": "Chiang Mai University",
+          "count": 6
+        },
+        {
+          "name": "Maejo University",
+          "count": 6
+        },
+        {
+          "name": "Silpakorn University, Sanam Chandra Palace Campus",
+          "count": 4
+        },
+        {
+          "name": "Mahasarakham University",
+          "count": 3
+        },
+        {
+          "name": "Prince of Songkla University, Pattani Campus",
+          "count": 3
+        },
+        {
+          "name": "Rajamangala University of Technology Lanna",
+          "count": 3
+        },
+        {
+          "name": "University of Phayao",
+          "count": 3
+        }
+      ],
+      "keynotes": [
+        {
+          "prefix": "Asst. Prof.",
+          "name": "Erkko Lehtonen",
+          "affiliation": "Khalifa University",
+          "countryCode": "ARE",
+          "countryName": "United Arab Emirates"
+        },
+        {
+          "prefix": "Assoc. Prof.",
+          "name": "Tiang Poomsa-ard",
+          "affiliation": "Khon Kaen University",
+          "countryCode": "THA",
+          "countryName": "Thailand"
+        },
+        {
+          "prefix": "Prof.",
+          "name": "Josef Šlapal",
+          "affiliation": "Brno University of Technology",
+          "countryCode": "CZE",
+          "countryName": "Czechia"
+        },
+        {
+          "prefix": "Prof.",
+          "name": "Akihiro Yamamura",
+          "affiliation": "Akita University",
+          "countryCode": "JPN",
+          "countryName": "Japan"
+        }
+      ],
+      "invitedSpeakers": [
+        {
+          "prefix": "Dr.",
+          "name": "Thodsaporn Kumduang",
+          "affiliation": "Rajamangala University of Technology Rattanakosin",
+          "countryCode": "THA",
+          "countryName": "Thailand"
+        },
+        {
+          "prefix": "Asst. Prof.",
+          "name": "Nareupanat Lekkoksung",
+          "affiliation": "Rajamangala University of Technology Isan, Khon Kaen Campus",
+          "countryCode": "THA",
+          "countryName": "Thailand"
+        }
+      ]
+    },
+    "ICYAT 2024": {
+      "totalParticipants": 62,
+      "presentations": 24,
+      "attendees": 38,
+      "countries": 5,
+      "countryNames": [
+        "Czechia",
+        "Germany",
+        "Japan",
+        "Thailand",
+        "United Arab Emirates"
+      ],
+      "institutions": 22,
+      "status": {
+        "Student": 8,
+        "Faculty & Researchers": 50,
+        "Keynote & Invited": 4
+      },
+      "role": {
+        "Presenter": 24,
+        "Attendee": 38
+      },
+      "academicProfile": {
+        "Prof.": 6,
+        "Assoc. Prof.": 7,
+        "Asst. Prof.": 28,
+        "Dr. / Lecturer": 7,
+        "Student / Other": 14
+      },
+      "topInstitutions": [
+        {
+          "name": "Khon Kaen University",
+          "count": 11
+        },
+        {
+          "name": "Rajamangala University of Technology Isan, Khon Kaen Campus",
+          "count": 10
+        },
+        {
+          "name": "Mahasarakham University",
+          "count": 8
+        },
+        {
+          "name": "Silpakorn University, Sanam Chandra Palace Campus",
+          "count": 6
+        },
+        {
+          "name": "Surat Thani Rajabhat University",
+          "count": 3
+        },
+        {
+          "name": "Chiang Mai University",
+          "count": 2
+        },
+        {
+          "name": "Chulalongkorn University",
+          "count": 2
+        },
+        {
+          "name": "Prince of Songkla University",
+          "count": 2
+        }
+      ],
+      "keynotes": [
+        {
+          "prefix": "Prof.",
+          "name": "Klaus Denecke",
+          "affiliation": "University of Potsdam",
+          "countryCode": "DEU",
+          "countryName": "Germany"
+        },
+        {
+          "prefix": "Asst. Prof.",
+          "name": "Erkko Lehtonen",
+          "affiliation": "Khalifa University",
+          "countryCode": "ARE",
+          "countryName": "United Arab Emirates"
+        },
+        {
+          "prefix": "Prof.",
+          "name": "Josef Šlapal",
+          "affiliation": "Brno University of Technology",
+          "countryCode": "CZE",
+          "countryName": "Czechia"
+        },
+        {
+          "prefix": "Prof.",
+          "name": "Akihiro Yamamura",
+          "affiliation": "Akita University",
+          "countryCode": "JPN",
+          "countryName": "Japan"
+        }
+      ],
+      "invitedSpeakers": []
+    },
+    "ICYAT 2025": {
+      "totalParticipants": 49,
+      "presentations": 20,
+      "attendees": 29,
+      "countries": 6,
+      "countryNames": [
+        "Czechia",
+        "Germany",
+        "Japan",
+        "South Korea",
+        "Thailand",
+        "United Arab Emirates"
+      ],
+      "institutions": 18,
+      "status": {
+        "Student": 6,
+        "Faculty & Researchers": 37,
+        "Keynote & Invited": 6
+      },
+      "role": {
+        "Presenter": 20,
+        "Attendee": 29
+      },
+      "academicProfile": {
+        "Prof.": 5,
+        "Assoc. Prof.": 15,
+        "Asst. Prof.": 20,
+        "Dr. / Lecturer": 3,
+        "Student / Other": 6
+      },
+      "topInstitutions": [
+        {
+          "name": "Silpakorn University, Sanam Chandra Palace Campus",
+          "count": 17
+        },
+        {
+          "name": "Khon Kaen University",
+          "count": 11
+        },
+        {
+          "name": "Mahasarakham University",
+          "count": 4
+        },
+        {
+          "name": "Prince of Songkla University",
+          "count": 2
+        },
+        {
+          "name": "Rajamangala University of Technology Isan, Khon Kaen Campus",
+          "count": 2
+        },
+        {
+          "name": "Akita University",
+          "count": 1
+        },
+        {
+          "name": "Brno University of Technology",
+          "count": 1
+        },
+        {
+          "name": "Chiang Mai University",
+          "count": 1
+        }
+      ],
+      "keynotes": [
+        {
+          "prefix": "Prof.",
+          "name": "Klaus Denecke",
+          "affiliation": "University of Potsdam",
+          "countryCode": "DEU",
+          "countryName": "Germany"
+        },
+        {
+          "prefix": "Assoc. Prof.",
+          "name": "Somphong Jitman",
+          "affiliation": "Silpakorn University, Sanam Chandra Palace Campus",
+          "countryCode": "THA",
+          "countryName": "Thailand"
+        },
+        {
+          "prefix": "Asst. Prof.",
+          "name": "Erkko Lehtonen",
+          "affiliation": "Khalifa University",
+          "countryCode": "ARE",
+          "countryName": "United Arab Emirates"
+        },
+        {
+          "prefix": "Prof.",
+          "name": "Josef Šlapal",
+          "affiliation": "Brno University of Technology",
+          "countryCode": "CZE",
+          "countryName": "Czechia"
+        },
+        {
+          "prefix": "Assoc. Prof.",
+          "name": "Teerapong Suksumran",
+          "affiliation": "Chiang Mai University",
+          "countryCode": "THA",
+          "countryName": "Thailand"
+        },
+        {
+          "prefix": "Prof.",
+          "name": "Akihiro Yamamura",
+          "affiliation": "Akita University",
+          "countryCode": "JPN",
+          "countryName": "Japan"
+        }
+      ],
+      "invitedSpeakers": []
+    },
+    "ICYAT 2026": {
+      "totalParticipants": 50,
+      "presentations": 24,
+      "attendees": 26,
+      "countries": 8,
+      "countryNames": [
+        "Czechia",
+        "Germany",
+        "India",
+        "Indonesia",
+        "Philippines",
+        "South Korea",
+        "Thailand",
+        "United Arab Emirates"
+      ],
+      "institutions": 24,
+      "status": {
+        "Student": 15,
+        "Faculty & Researchers": 29,
+        "Keynote & Invited": 6
+      },
+      "role": {
+        "Presenter": 24,
+        "Attendee": 26
+      },
+      "academicProfile": {
+        "Prof.": 3,
+        "Assoc. Prof.": 13,
+        "Asst. Prof.": 15,
+        "Dr. / Lecturer": 4,
+        "Student / Other": 15
+      },
+      "topInstitutions": [
+        {
+          "name": "Khon Kaen University",
+          "count": 14
+        },
+        {
+          "name": "Mahasarakham University",
+          "count": 9
+        },
+        {
+          "name": "Rajamangala University of Technology Isan, Khon Kaen Campus",
+          "count": 3
+        },
+        {
+          "name": "Mindanao State University - Iligan Institute of Technology",
+          "count": 2
+        },
+        {
+          "name": "Thammasat University",
+          "count": 2
+        },
+        {
+          "name": "University of Mataram",
+          "count": 2
+        },
+        {
+          "name": "Brno University of Technology",
+          "count": 1
+        },
+        {
+          "name": "Chiang Mai University",
+          "count": 1
+        }
+      ],
+      "keynotes": [
+        {
+          "prefix": "Prof.",
+          "name": "Thawhat Changphas",
+          "affiliation": "Khon Kaen University",
+          "countryCode": "THA",
+          "countryName": "Thailand"
+        },
+        {
+          "prefix": "Prof. Dr.",
+          "name": "Klaus Denecke",
+          "affiliation": "University of Potsdam",
+          "countryCode": "DEU",
+          "countryName": "Germany"
+        },
+        {
+          "prefix": "Asst. Prof. Dr.",
+          "name": "Erkko Lehtonen",
+          "affiliation": "Khalifa University",
+          "countryCode": "ARE",
+          "countryName": "United Arab Emirates"
+        },
+        {
+          "prefix": "Assoc. Prof. Dr.",
+          "name": "Bundit Pibaljommee",
+          "affiliation": "Khon Kaen University",
+          "countryCode": "THA",
+          "countryName": "Thailand"
+        },
+        {
+          "prefix": "Prof. Dr.",
+          "name": "Josef Šlapal",
+          "affiliation": "Brno University of Technology",
+          "countryCode": "CZE",
+          "countryName": "Czechia"
+        },
+        {
+          "prefix": "Assoc. Prof. Dr.",
+          "name": "I Gede Adhitya Wisnu Wardhana",
+          "affiliation": "University of Mataram",
+          "countryCode": "IDN",
+          "countryName": "Indonesia"
+        }
+      ],
+      "invitedSpeakers": []
+    }
+  }
+}
