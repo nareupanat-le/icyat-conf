@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Conference Report — ICYAT</title>
-  <meta name="description" content="Attendance, institutional participation, country representation, retention analytics, and keynote speakers across digitized editions of CYAT and ICYAT.">
+  <meta name="description" content="Attendance, internationalization growth, student participation, community loyalty, institutional reach, and keynote speaker directory across digitized editions of CYAT and ICYAT.">
   <link rel="canonical" href="https://icyat.net/conf-report.html">
   <meta name="theme-color" content="#C2673A">
 
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ICYAT">
   <meta property="og:title" content="Conference Report — ICYAT">
-  <meta property="og:description" content="Interactive participation statistics, institutional reach, and keynote speaker directory for the ICYAT conference series.">
+  <meta property="og:description" content="Interactive participation statistics, internationalization trends, student talk activity, and keynote speaker directory for ICYAT.">
   <meta property="og:url" content="https://icyat.net/conf-report.html">
   <meta property="og:image" content="https://icyat.net/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/style.css?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=4">
   <script src="https://www.gstatic.com/charts/loader.js"></script>
 </head>
 <body>
@@ -52,7 +52,7 @@
       <span class="page-eyebrow">Series Analytics</span>
       <h1>Conference Report</h1>
       <p class="page-lead" id="report-lead">
-        Participation statistics, institutional reach, and speaker records across digitized editions (<span id="coverage-label">CYAT 2018 &amp; ICYAT 2023–2026</span>).
+        Participation statistics, internationalization growth, student engagement, and speaker records across digitized editions (<span id="coverage-label">CYAT 2018 &amp; ICYAT 2023–2026</span>).
       </p>
     </section>
 
@@ -99,7 +99,7 @@
         </div>
         <div>
           <div class="kpi-value" id="kpi-presentations">—</div>
-          <div class="kpi-sub" id="kpi-presentations-sub">Contributed &amp; invited talks</div>
+          <div class="kpi-sub" id="kpi-presentations-sub">Keynote, invited &amp; contributed</div>
         </div>
       </article>
 
@@ -140,7 +140,7 @@
       <article class="chart-card">
         <div class="chart-card-head">
           <h2>Participant Status</h2>
-          <span class="chart-caption" id="status-caption">Overview</span>
+          <span class="chart-caption" id="status-caption">All digitized editions</span>
         </div>
         <div id="status-chart" class="chart-box chart-box--donut" aria-label="Participant status chart"></div>
         <div id="status-legend" class="chart-legend" aria-label="Participant status legend"></div>
@@ -148,86 +148,169 @@
 
       <article class="chart-card">
         <div class="chart-card-head">
-          <h2>Role in Conference</h2>
-          <span class="chart-caption">Presenters vs. Attendees</span>
+          <h2>Conference Role Breakdown</h2>
+          <span class="chart-caption">Keynote, invited, contributed &amp; attendees</span>
         </div>
-        <div id="role-chart" class="chart-box chart-box--donut" aria-label="Role in conference chart"></div>
-        <div id="role-legend" class="chart-legend" aria-label="Role in conference legend"></div>
+        <div id="role-chart" class="chart-box chart-box--donut" aria-label="Conference role breakdown chart"></div>
+        <div id="role-legend" class="chart-legend" aria-label="Conference role legend"></div>
       </article>
     </section>
 
     <!-- Primary Charts Row 2 -->
-    <section class="chart-grid" aria-label="Academic profile and institutional participation charts">
+    <section class="chart-grid" aria-label="Loyalty or academic profile and institutional reach">
       <article class="chart-card">
         <div class="chart-card-head">
-          <h2 id="dynamic-chart-title">Participant Retention</h2>
-          <span class="chart-caption" id="dynamic-chart-caption">Unique individuals across editions</span>
+          <h2 id="dynamic-chart-title">Community Loyalty</h2>
+          <span class="chart-caption" id="dynamic-chart-caption">Editions attended per unique individual</span>
         </div>
-        <div id="academic-chart" class="chart-box" aria-label="Retention or academic profile chart"></div>
-        <div id="academic-legend" class="chart-legend is-hidden" aria-label="Retention legend"></div>
+        <div id="academic-chart" class="chart-box" aria-label="Community loyalty or academic profile chart"></div>
       </article>
 
       <article class="chart-card">
         <div class="chart-card-head">
           <h2>Top Participating Institutions</h2>
-          <span class="chart-caption" id="inst-caption">By cumulative attendances</span>
+          <span class="chart-caption" id="inst-caption">Top 10 by cumulative attendances</span>
         </div>
         <div id="institution-chart" class="chart-box" aria-label="Participating institutions chart"></div>
       </article>
     </section>
 
-    <!-- Overview: Historical Attendance Trend & Countries -->
-    <section id="trend-section" class="chart-card" aria-labelledby="trend-heading">
-      <div class="chart-card-head">
-        <h2 id="trend-heading">Historical Attendance Trend</h2>
-        <span class="chart-caption">Presenters &amp; attendees by edition</span>
-      </div>
-      <div id="trend-chart" class="chart-box chart-box--tall" aria-label="Historical attendance trend chart"></div>
-      <div class="country-strip" id="overview-countries" aria-label="Countries represented"></div>
-    </section>
+    <!-- Overview-Only Strategic Sections -->
+    <div id="overview-sections" class="section-stack">
+      <!-- Row 3: Internationalization & Young Algebraists -->
+      <section class="chart-grid" style="margin-bottom: 0;" aria-label="Internationalization and student engagement trends">
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h2>Internationalization Growth</h2>
+            <span class="chart-caption">Countries represented &amp; international share (%)</span>
+          </div>
+          <div id="intl-trend-chart" class="chart-box" aria-label="Internationalization growth chart"></div>
+        </article>
 
-    <!-- Single-Year: Keynote Speakers -->
-    <section id="keynote-section" class="chart-card is-hidden" aria-labelledby="keynote-heading">
-      <div class="chart-card-head">
-        <h2 id="keynote-heading">Keynote Speakers</h2>
-        <span class="count-pill" id="keynote-count">0 speakers</span>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th scope="col">Speaker</th>
-              <th scope="col">Institution</th>
-              <th scope="col">Country</th>
-            </tr>
-          </thead>
-          <tbody id="keynote-tbody"></tbody>
-        </table>
-      </div>
-    </section>
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h2>Young Algebraists (Students)</h2>
+            <span class="chart-caption">Student participation &amp; talk activity</span>
+          </div>
+          <div class="insight-banner" aria-label="Student engagement highlights">
+            <div class="insight-mini">
+              <div class="insight-mini-val" id="student-talk-rate">—</div>
+              <div class="insight-mini-label">Student talk rate</div>
+            </div>
+            <div class="insight-mini">
+              <div class="insight-mini-val" id="nonstudent-talk-rate">—</div>
+              <div class="insight-mini-label">Faculty &amp; other talk rate</div>
+            </div>
+            <div class="insight-mini">
+              <div class="insight-mini-val" id="latest-student-share">—</div>
+              <div class="insight-mini-label" id="latest-student-label">Latest student share</div>
+            </div>
+          </div>
+          <div id="student-trend-chart" class="chart-box" style="height: 240px;" aria-label="Student participation by edition chart"></div>
+        </article>
+      </section>
 
-    <!-- Single-Year: Invited Speakers (shown when present, e.g., ICYAT 2023) -->
-    <section id="invited-section" class="chart-card is-hidden" style="margin-top: 20px;" aria-labelledby="invited-heading">
-      <div class="chart-card-head">
-        <h2 id="invited-heading">Invited Speakers</h2>
-        <span class="count-pill" id="invited-count">0 speakers</span>
-      </div>
-      <div class="table-wrap">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th scope="col">Speaker</th>
-              <th scope="col">Institution</th>
-              <th scope="col">Country</th>
-            </tr>
-          </thead>
-          <tbody id="invited-tbody"></tbody>
-        </table>
-      </div>
-    </section>
+      <!-- Row 4: Attendance Trend & Newcomers vs Returning -->
+      <section class="chart-grid" style="margin-bottom: 0;" aria-label="Attendance and community renewal trends">
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h2>Historical Attendance Trend</h2>
+            <span class="chart-caption">Presenters &amp; attendees by edition</span>
+          </div>
+          <div id="trend-chart" class="chart-box" aria-label="Historical attendance trend chart"></div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-card-head">
+            <h2>Newcomers vs. Returning</h2>
+            <span class="chart-caption">Relative to prior digitized editions</span>
+          </div>
+          <div id="cohort-chart" class="chart-box" aria-label="Newcomers versus returning participants chart"></div>
+        </article>
+      </section>
+
+      <!-- Row 5: Geographic Breakdown -->
+      <section class="chart-card" aria-labelledby="geo-heading">
+        <div class="chart-card-head">
+          <h2 id="geo-heading">Geographic Footprint</h2>
+          <span class="chart-caption">Cumulative attendances by institutional country</span>
+        </div>
+        <div class="country-strip" id="overview-countries" style="margin-top: 0; padding-top: 0; border-top: 0;" aria-label="Countries represented with participant counts"></div>
+      </section>
+
+      <!-- Row 6: All-Time Keynote Speakers Roster -->
+      <section class="chart-card" aria-labelledby="all-keynotes-heading">
+        <div class="chart-card-head">
+          <h2 id="all-keynotes-heading">Distinguished Keynote Speakers</h2>
+          <span class="count-pill" id="all-keynotes-count">0 speakers</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Speaker</th>
+                <th scope="col">Institution</th>
+                <th scope="col">Country</th>
+                <th scope="col">Editions</th>
+              </tr>
+            </thead>
+            <tbody id="all-keynotes-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Single-Year Sections -->
+    <div id="single-year-sections" class="section-stack is-hidden">
+      <section class="chart-card" aria-labelledby="year-countries-heading">
+        <div class="chart-card-head">
+          <h2 id="year-countries-heading">Countries Represented</h2>
+          <span class="chart-caption" id="year-countries-caption">Participants by institutional country</span>
+        </div>
+        <div class="country-strip" id="year-countries" style="margin-top: 0; padding-top: 0; border-top: 0;"></div>
+      </section>
+
+      <section id="keynote-section" class="chart-card" aria-labelledby="keynote-heading">
+        <div class="chart-card-head">
+          <h2 id="keynote-heading">Keynote Speakers</h2>
+          <span class="count-pill" id="keynote-count">0 speakers</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Speaker</th>
+                <th scope="col">Institution</th>
+                <th scope="col">Country</th>
+              </tr>
+            </thead>
+            <tbody id="keynote-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="invited-section" class="chart-card is-hidden" aria-labelledby="invited-heading">
+        <div class="chart-card-head">
+          <h2 id="invited-heading">Invited Speakers</h2>
+          <span class="count-pill" id="invited-count">0 speakers</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">Speaker</th>
+                <th scope="col">Institution</th>
+                <th scope="col">Country</th>
+              </tr>
+            </thead>
+            <tbody id="invited-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
 
     <aside class="report-footnote" id="report-footnote">
-      Note: Statistics cover digitized editions (CYAT 2018 &amp; ICYAT 2023–2026). Countries are classified by institutional affiliation; independent researchers are excluded from the institution count.
+      Note: Statistics cover digitized editions (CYAT 2018 &amp; ICYAT 2023–2026). Countries are classified by institutional affiliation; independent researchers are excluded from institution counts.
     </aside>
   </main>
 
@@ -278,6 +361,24 @@
       return SHORT_LABELS[name] || name;
     }
 
+    function getInitialYearParam(validYears) {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const requested = params.get('year');
+        if (requested && validYears.includes(requested)) return requested;
+      } catch (_) {}
+      return 'All';
+    }
+
+    function syncYearParam(year) {
+      try {
+        const url = new URL(window.location.href);
+        if (year === 'All') url.searchParams.delete('year');
+        else url.searchParams.set('year', year);
+        window.history.replaceState({}, '', url);
+      } catch (_) {}
+    }
+
     google.charts.load('current', { packages: ['corechart'] });
     google.charts.setOnLoadCallback(() => {
       chartsReady = true;
@@ -298,6 +399,7 @@
           document.getElementById('report-footnote').textContent = 'Note: ' + reportData.meta.note;
         }
 
+        selectedYear = getInitialYearParam(reportData.meta.years || []);
         buildYearTabs();
         if (chartsReady) renderDashboard();
       } catch (err) {
@@ -324,6 +426,7 @@
         btn.textContent = opt.label;
         btn.addEventListener('click', () => {
           selectedYear = opt.value;
+          syncYearParam(selectedYear);
           updateActiveTabs();
           renderDashboard();
         });
@@ -350,52 +453,66 @@
 
       document.getElementById('kpi-participants-label').textContent = isAll ? 'Total Attendances' : 'Participants';
       document.getElementById('kpi-participants').textContent = totalCount.toLocaleString();
-      document.getElementById('kpi-participants-sub').textContent = isAll
-        ? slice.uniqueParticipants.toLocaleString() + ' unique individuals'
-        : 'Registered in ' + selectedYear;
+      if (isAll) {
+        document.getElementById('kpi-participants-sub').textContent =
+          slice.uniqueParticipants.toLocaleString() + ' unique individuals';
+      } else if (slice.isBaseline) {
+        document.getElementById('kpi-participants-sub').textContent = 'Baseline digitized edition';
+      } else {
+        document.getElementById('kpi-participants-sub').textContent =
+          slice.newcomers + ' first-time · ' + slice.returning + ' returning';
+      }
 
       document.getElementById('kpi-presentations').textContent = slice.presentations.toLocaleString();
       document.getElementById('kpi-presentations-sub').textContent = talkRate + '% presentation rate';
 
       document.getElementById('kpi-countries').textContent = slice.countries.toLocaleString();
-      document.getElementById('kpi-countries-sub').textContent = isAll
-        ? 'By institutional affiliation'
-        : slice.countryNames.slice(0, 3).join(', ') + (slice.countryNames.length > 3 ? ' +' + (slice.countryNames.length - 3) : '');
+      document.getElementById('kpi-countries-sub').textContent =
+        slice.intlShare.toFixed(1) + '% international share';
 
       document.getElementById('kpi-institutions').textContent = slice.institutions.toLocaleString();
       document.getElementById('kpi-institutions-sub').textContent = 'Academic & research bodies';
 
       document.getElementById('status-caption').textContent = isAll ? 'All digitized editions' : selectedYear;
-      document.getElementById('inst-caption').textContent = isAll ? 'Top 10 by cumulative attendances' : 'Top institutions in ' + selectedYear;
+      document.getElementById('inst-caption').textContent = isAll
+        ? 'Top 10 by cumulative attendances'
+        : 'Top institutions in ' + selectedYear;
 
       drawStatusChart(slice.status);
-      drawRoleChart(slice.role);
+      drawRoleDetailedChart(slice.roleDetailed);
       drawInstitutionChart(slice.topInstitutions);
 
-      const trendSec = document.getElementById('trend-section');
-      const keynoteSec = document.getElementById('keynote-section');
+      const overviewSec = document.getElementById('overview-sections');
+      const singleSec = document.getElementById('single-year-sections');
       const invitedSec = document.getElementById('invited-section');
 
       if (isAll) {
-        trendSec.classList.remove('is-hidden');
-        keynoteSec.classList.add('is-hidden');
-        invitedSec.classList.add('is-hidden');
+        overviewSec.classList.remove('is-hidden');
+        singleSec.classList.add('is-hidden');
 
-        document.getElementById('dynamic-chart-title').textContent = 'Participant Retention';
+        document.getElementById('dynamic-chart-title').textContent = 'Community Loyalty';
         document.getElementById('dynamic-chart-caption').textContent =
-          slice.uniqueParticipants + ' unique individuals across ' + reportData.meta.years.length + ' editions';
+          slice.retention.returning + ' of ' + slice.uniqueParticipants + ' returned for 2+ editions';
 
-        drawRetentionChart(slice.retention);
+        drawLoyaltyChart(slice.retention.distribution);
+        drawIntlTrendChart(slice.trend);
+        renderStudentInsights(slice.studentMetrics, slice.trend);
+        drawStudentTrendChart(slice.trend);
         drawTrendChart(slice.trend);
-        renderCountryStrip(slice.countryNames);
+        drawCohortChart(slice.trend);
+        renderCountryCounts('overview-countries', slice.countryCounts);
+        renderAllKeynotesTable(slice.allKeynotes);
       } else {
-        trendSec.classList.add('is-hidden');
-        keynoteSec.classList.remove('is-hidden');
+        overviewSec.classList.add('is-hidden');
+        singleSec.classList.remove('is-hidden');
 
         document.getElementById('dynamic-chart-title').textContent = 'Academic Profile';
         document.getElementById('dynamic-chart-caption').textContent = 'By academic title in ' + selectedYear;
 
         drawAcademicProfileChart(slice.academicProfile);
+        document.getElementById('year-countries-caption').textContent =
+          slice.intlCount + ' international · ' + (slice.totalParticipants - slice.intlCount) + ' Thailand';
+        renderCountryCounts('year-countries', slice.countryCounts);
         renderSpeakerTable('keynote-tbody', 'keynote-count', slice.keynotes, 'No keynote speaker records available for this edition.');
 
         if (slice.invitedSpeakers && slice.invitedSpeakers.length > 0) {
@@ -414,8 +531,8 @@
     function renderLegend(containerId, items) {
       const el = document.getElementById(containerId);
       el.textContent = '';
-      el.classList.remove('is-hidden');
       items.forEach(item => {
+        if (item.hideIfZero && item.value === 0) return;
         const span = document.createElement('span');
         span.className = 'chart-legend-item';
 
@@ -458,16 +575,19 @@
       renderLegend('status-legend', items);
     }
 
-    function drawRoleChart(role) {
+    function drawRoleDetailedChart(roleDetailed) {
       const items = [
-        { label: 'Presenter (Talk)', value: role.Presenter || 0, color: '#C2673A' },
-        { label: 'Attendee', value: role.Attendee || 0, color: '#DDD0C0' }
+        { label: 'Keynote', value: roleDetailed['Keynote Speaker'] || 0, color: '#8E3B2E' },
+        { label: 'Invited', value: roleDetailed['Invited Speaker'] || 0, color: '#B57B2B', hideIfZero: true },
+        { label: 'Contributed Talk', value: roleDetailed['Contributed Presenter'] || 0, color: '#C2673A' },
+        { label: 'Attendee', value: roleDetailed['Attendee'] || 0, color: '#DDD0C0' }
       ];
-      const rows = [['Role', 'Count']].concat(items.map(i => [i.label, i.value]));
+      const activeItems = items.filter(i => !i.hideIfZero || i.value > 0);
+      const rows = [['Role', 'Count']].concat(activeItems.map(i => [i.label, i.value]));
       const dt = google.visualization.arrayToDataTable(rows);
       const opts = {
-        pieHole: 0.56,
-        colors: items.map(i => i.color),
+        pieHole: 0.54,
+        colors: activeItems.map(i => i.color),
         fontName: FONT_NAME,
         backgroundColor: 'transparent',
         chartArea: { top: 10, width: '92%', height: '88%' },
@@ -475,55 +595,67 @@
         pieSliceTextStyle: { fontName: FONT_NAME, fontSize: 12, color: '#1F1A17' }
       };
       new google.visualization.PieChart(document.getElementById('role-chart')).draw(dt, opts);
-      renderLegend('role-legend', items);
+      renderLegend('role-legend', activeItems);
     }
 
-    function drawRetentionChart(retention) {
-      const chartBox = document.getElementById('academic-chart');
-      chartBox.classList.add('chart-box--donut');
-      const items = [
-        { label: 'Returning (2+ Editions)', value: retention.returning || 0, color: '#964B26' },
-        { label: 'Single Edition', value: retention.oneTime || 0, color: '#DDD0C0' }
-      ];
-      const rows = [['Category', 'Unique Participants']].concat(items.map(i => [i.label, i.value]));
-      const dt = google.visualization.arrayToDataTable(rows);
-      const opts = {
-        pieHole: 0.52,
-        colors: items.map(i => i.color),
-        fontName: FONT_NAME,
-        backgroundColor: 'transparent',
-        chartArea: { top: 10, width: '92%', height: '88%' },
-        legend: { position: 'none' },
-        pieSliceTextStyle: { fontName: FONT_NAME, fontSize: 12, color: '#1F1A17' }
-      };
-      new google.visualization.PieChart(chartBox).draw(dt, opts);
-      renderLegend('academic-legend', items);
-    }
-
-    function drawAcademicProfileChart(profile) {
-      const chartBox = document.getElementById('academic-chart');
-      chartBox.classList.remove('chart-box--donut');
-      document.getElementById('academic-legend').classList.add('is-hidden');
-      const rows = [
-        ['Title', 'Count', { role: 'style' }],
-        ['Prof.', profile['Prof.'] || 0, '#8E3B2E'],
-        ['Assoc. Prof.', profile['Assoc. Prof.'] || 0, '#C2673A'],
-        ['Asst. Prof.', profile['Asst. Prof.'] || 0, '#B57B2B'],
-        ['Dr. / Lecturer', profile['Dr. / Lecturer'] || 0, '#4A7454'],
-        ['Student / Other', profile['Student / Other'] || 0, '#A59789']
-      ];
+    function drawLoyaltyChart(distribution) {
+      const palette = ['#DDD0C0', '#DFAA8B', '#CE7B4F', '#C2673A', '#8E3B2E'];
+      const rows = [['Editions', 'Unique Participants', { role: 'style' }, { role: 'annotation' }]];
+      distribution.forEach((d, idx) => {
+        const lbl = d.editions === 1 ? '1 Edition' : d.editions + ' Editions';
+        rows.push([lbl, d.count, palette[Math.min(idx, palette.length - 1)], String(d.count)]);
+      });
+      const maxCount = Math.max(...distribution.map(d => d.count), 10);
       const dt = google.visualization.arrayToDataTable(rows);
       const opts = {
         legend: { position: 'none' },
         fontName: FONT_NAME,
         backgroundColor: 'transparent',
-        chartArea: { top: 18, left: 42, right: 16, bottom: 44 },
+        chartArea: { top: 24, left: 42, right: 16, bottom: 44 },
         hAxis: { textStyle: { fontName: FONT_NAME, color: '#4E443C', fontSize: 11 } },
         vAxis: {
           minValue: 0,
+          viewWindow: { min: 0, max: Math.ceil(maxCount * 1.18) },
           format: '0',
           gridlines: { color: '#EFE8DF' },
           textStyle: { fontName: FONT_NAME, color: '#706357', fontSize: 11 }
+        },
+        annotations: {
+          alwaysOutside: true,
+          textStyle: { fontName: FONT_NAME, fontSize: 11, bold: true, color: '#4E443C' }
+        },
+        bar: { groupWidth: '58%' }
+      };
+      new google.visualization.ColumnChart(document.getElementById('academic-chart')).draw(dt, opts);
+    }
+
+    function drawAcademicProfileChart(profile) {
+      const rows = [
+        ['Title', 'Count', { role: 'style' }, { role: 'annotation' }],
+        ['Prof.', profile['Prof.'] || 0, '#8E3B2E', String(profile['Prof.'] || 0)],
+        ['Assoc. Prof.', profile['Assoc. Prof.'] || 0, '#C2673A', String(profile['Assoc. Prof.'] || 0)],
+        ['Asst. Prof.', profile['Asst. Prof.'] || 0, '#B57B2B', String(profile['Asst. Prof.'] || 0)],
+        ['Dr. / Lecturer', profile['Dr. / Lecturer'] || 0, '#4A7454', String(profile['Dr. / Lecturer'] || 0)],
+        ['Student / Other', profile['Student / Other'] || 0, '#A59789', String(profile['Student / Other'] || 0)]
+      ];
+      const maxCount = Math.max(...distribution.map(d => d.count), 10);
+      const dt = google.visualization.arrayToDataTable(rows);
+      const opts = {
+        legend: { position: 'none' },
+        fontName: FONT_NAME,
+        backgroundColor: 'transparent',
+        chartArea: { top: 24, left: 42, right: 16, bottom: 44 },
+        hAxis: { textStyle: { fontName: FONT_NAME, color: '#4E443C', fontSize: 11 } },
+        vAxis: {
+          minValue: 0,
+          viewWindow: { min: 0, max: Math.ceil(maxCount * 1.18) },
+          format: '0',
+          gridlines: { color: '#EFE8DF' },
+          textStyle: { fontName: FONT_NAME, color: '#706357', fontSize: 11 }
+        },
+        annotations: {
+          alwaysOutside: true,
+          textStyle: { fontName: FONT_NAME, fontSize: 11, bold: true, color: '#4E443C' }
         },
         bar: { groupWidth: '58%' }
       };
@@ -568,6 +700,89 @@
       new google.visualization.BarChart(target).draw(dt, opts);
     }
 
+    function drawIntlTrendChart(trend) {
+      const rows = [['Edition', 'Countries', 'Intl. Share (%)']];
+      trend.forEach(item => {
+        rows.push([item.year, item.countries, item.intlShare]);
+      });
+      const dt = google.visualization.arrayToDataTable(rows);
+      const opts = {
+        seriesType: 'bars',
+        series: {
+          0: { targetAxisIndex: 0, color: '#DFAA8B' },
+          1: { targetAxisIndex: 1, type: 'line', color: '#964B26', lineWidth: 3, pointSize: 6 }
+        },
+        fontName: FONT_NAME,
+        backgroundColor: 'transparent',
+        legend: { position: 'top', alignment: 'end', textStyle: baseChartTextStyle() },
+        chartArea: { top: 44, left: 44, right: 48, bottom: 42 },
+        hAxis: { textStyle: { fontName: FONT_NAME, color: '#4E443C', fontSize: 11 } },
+        vAxes: {
+          0: {
+            minValue: 0,
+            format: '0',
+            title: 'Countries',
+            titleTextStyle: { fontName: FONT_NAME, color: '#706357', italic: false, fontSize: 11 },
+            gridlines: { color: '#EFE8DF' },
+            textStyle: { fontName: FONT_NAME, color: '#706357', fontSize: 11 }
+          },
+          1: {
+            minValue: 0,
+            maxValue: 30,
+            format: "#'%'",
+            title: 'Intl. Share',
+            titleTextStyle: { fontName: FONT_NAME, color: '#964B26', italic: false, fontSize: 11 },
+            gridlines: { color: 'transparent' },
+            textStyle: { fontName: FONT_NAME, color: '#964B26', fontSize: 11 }
+          }
+        },
+        bar: { groupWidth: '46%' }
+      };
+      new google.visualization.ComboChart(document.getElementById('intl-trend-chart')).draw(dt, opts);
+    }
+
+    function renderStudentInsights(sm, trend) {
+      document.getElementById('student-talk-rate').textContent = sm.studentTalkRate.toFixed(1) + '%';
+      document.getElementById('nonstudent-talk-rate').textContent = sm.nonStudentTalkRate.toFixed(1) + '%';
+      const latest = trend[trend.length - 1];
+      if (latest) {
+        document.getElementById('latest-student-share').textContent = latest.studentShare.toFixed(1) + '%';
+        document.getElementById('latest-student-label').textContent = 'Student share (' + latest.year + ')';
+      }
+    }
+
+    function drawStudentTrendChart(trend) {
+      const rows = [['Edition', 'Student Presenters', 'Student Attendees', { role: 'annotation' }]];
+      trend.forEach(item => {
+        const listeners = Math.max(0, item.students - item.studentTalks);
+        rows.push([item.year, item.studentTalks, listeners, String(item.students)]);
+      });
+      const maxStudents = Math.max(...trend.map(t => t.students), 10);
+      const dt = google.visualization.arrayToDataTable(rows);
+      const opts = {
+        isStacked: true,
+        colors: ['#4A7454', '#C9DEC9'],
+        fontName: FONT_NAME,
+        backgroundColor: 'transparent',
+        legend: { position: 'top', alignment: 'end', textStyle: { fontName: FONT_NAME, color: '#4E443C', fontSize: 11 } },
+        chartArea: { top: 36, left: 40, right: 16, bottom: 34 },
+        hAxis: { textStyle: { fontName: FONT_NAME, color: '#4E443C', fontSize: 11 } },
+        vAxis: {
+          minValue: 0,
+          viewWindow: { min: 0, max: Math.ceil(maxStudents * 1.25) },
+          format: '0',
+          gridlines: { color: '#EFE8DF' },
+          textStyle: { fontName: FONT_NAME, color: '#706357', fontSize: 11 }
+        },
+        annotations: {
+          alwaysOutside: true,
+          textStyle: { fontName: FONT_NAME, fontSize: 11, bold: true, color: '#4E443C' }
+        },
+        bar: { groupWidth: '48%' }
+      };
+      new google.visualization.ColumnChart(document.getElementById('student-trend-chart')).draw(dt, opts);
+    }
+
     function drawTrendChart(trend) {
       const rows = [['Edition', 'Presenters', 'Attendees', { role: 'annotation' }]];
       trend.forEach(item => {
@@ -580,40 +795,119 @@
         fontName: FONT_NAME,
         backgroundColor: 'transparent',
         legend: { position: 'top', alignment: 'end', textStyle: baseChartTextStyle() },
-        chartArea: { top: 44, left: 56, right: 24, bottom: 44 },
-        hAxis: { textStyle: { fontName: FONT_NAME, color: '#4E443C', fontSize: 12 } },
+        chartArea: { top: 44, left: 46, right: 16, bottom: 42 },
+        hAxis: { textStyle: { fontName: FONT_NAME, color: '#4E443C', fontSize: 11 } },
         vAxis: {
           minValue: 0,
-          title: 'Participants',
-          titleTextStyle: { fontName: FONT_NAME, color: '#706357', italic: false, fontSize: 12 },
           gridlines: { color: '#EFE8DF' },
           textStyle: { fontName: FONT_NAME, color: '#706357', fontSize: 11 }
         },
         annotations: {
           alwaysOutside: true,
-          textStyle: { fontName: FONT_NAME, fontSize: 12, bold: true, color: '#4E443C' }
+          textStyle: { fontName: FONT_NAME, fontSize: 11, bold: true, color: '#4E443C' }
         },
         bar: { groupWidth: '48%' }
       };
       new google.visualization.ColumnChart(document.getElementById('trend-chart')).draw(dt, opts);
     }
 
-    function renderCountryStrip(countryNames) {
-      const strip = document.getElementById('overview-countries');
+    function drawCohortChart(trend) {
+      const rows = [['Edition', 'Returning', 'First-time', { role: 'annotation' }]];
+      trend.filter(item => !item.isBaseline).forEach(item => {
+        rows.push([item.year, item.returning, item.newcomers, item.newcomers + ' new']);
+      });
+      const dt = google.visualization.arrayToDataTable(rows);
+      const opts = {
+        isStacked: true,
+        colors: ['#964B26', '#E5BFA8'],
+        fontName: FONT_NAME,
+        backgroundColor: 'transparent',
+        legend: { position: 'top', alignment: 'end', textStyle: baseChartTextStyle() },
+        chartArea: { top: 44, left: 46, right: 16, bottom: 42 },
+        hAxis: { textStyle: { fontName: FONT_NAME, color: '#4E443C', fontSize: 11 } },
+        vAxis: {
+          minValue: 0,
+          gridlines: { color: '#EFE8DF' },
+          textStyle: { fontName: FONT_NAME, color: '#706357', fontSize: 11 }
+        },
+        annotations: {
+          alwaysOutside: true,
+          textStyle: { fontName: FONT_NAME, fontSize: 11, bold: true, color: '#706357' }
+        },
+        bar: { groupWidth: '46%' }
+      };
+      new google.visualization.ColumnChart(document.getElementById('cohort-chart')).draw(dt, opts);
+    }
+
+    function renderCountryCounts(containerId, countryCounts) {
+      const strip = document.getElementById(containerId);
       strip.textContent = '';
 
-      const label = document.createElement('span');
-      label.className = 'report-filter-label';
-      label.style.alignSelf = 'center';
-      label.style.marginRight = '4px';
-      label.textContent = 'Countries Represented:';
-      strip.appendChild(label);
-
-      countryNames.forEach(name => {
+      (countryCounts || []).forEach(c => {
         const pill = document.createElement('span');
         pill.className = 'country-pill';
-        pill.textContent = name;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = c.name;
+
+        const cntSpan = document.createElement('span');
+        cntSpan.className = 'country-pill-count';
+        cntSpan.textContent = String(c.count);
+
+        pill.appendChild(nameSpan);
+        pill.appendChild(cntSpan);
         strip.appendChild(pill);
+      });
+    }
+
+    function renderAllKeynotesTable(speakers) {
+      const tbody = document.getElementById('all-keynotes-tbody');
+      const countEl = document.getElementById('all-keynotes-count');
+      tbody.textContent = '';
+
+      const list = speakers || [];
+      countEl.textContent = list.length + (list.length === 1 ? ' speaker' : ' speakers');
+
+      list.forEach(sp => {
+        const tr = document.createElement('tr');
+
+        const tdName = document.createElement('td');
+        if (sp.prefix) {
+          const pre = document.createElement('span');
+          pre.className = 'speaker-prefix';
+          pre.textContent = sp.prefix;
+          tdName.appendChild(pre);
+        }
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'speaker-name';
+        nameSpan.textContent = sp.name;
+        tdName.appendChild(nameSpan);
+
+        const tdAffil = document.createElement('td');
+        tdAffil.textContent = sp.affiliation;
+
+        const tdCountry = document.createElement('td');
+        const pill = document.createElement('span');
+        pill.className = 'country-pill';
+        pill.textContent = sp.countryName || sp.countryCode;
+        tdCountry.appendChild(pill);
+
+        const tdYears = document.createElement('td');
+        const wrap = document.createElement('div');
+        wrap.className = 'year-tag-list';
+        (sp.years || []).forEach(y => {
+          const tag = document.createElement('span');
+          tag.className = 'year-tag';
+          tag.textContent = y;
+          wrap.appendChild(tag);
+        });
+        tdYears.appendChild(wrap);
+
+        tr.appendChild(tdName);
+        tr.appendChild(tdAffil);
+        tr.appendChild(tdCountry);
+        tr.appendChild(tdYears);
+        tbody.appendChild(tr);
       });
     }
 

@@ -1,7 +1,7 @@
 {
   "meta": {
     "coverage": "CYAT 2018 & ICYAT 2023–2026",
-    "note": "Country counts reflect institutional affiliation. Records for CYAT/ICYAT 1996–2017 and ICYAT 2019 are not yet digitized.",
+    "note": "Country counts reflect institutional affiliation; independent researchers are excluded from institution counts. No conference was held during 2020–2022 (COVID-19), and participant records for CYAT 1996–2017 and ICYAT 2019 are not yet digitized.",
     "years": [
       "CYAT 2018",
       "ICYAT 2023",
@@ -12,8 +12,8 @@
     "generatedAt": "2026-12-26"
   },
   "overview": {
-    "presentations": 109,
-    "attendees": 159,
+    "presentations": 112,
+    "attendees": 156,
     "countries": 9,
     "countryNames": [
       "Czechia",
@@ -26,15 +26,88 @@
       "Thailand",
       "United Arab Emirates"
     ],
+    "countryCounts": [
+      {
+        "code": "THA",
+        "name": "Thailand",
+        "count": 244,
+        "isHost": true
+      },
+      {
+        "code": "DEU",
+        "name": "Germany",
+        "count": 5,
+        "isHost": false
+      },
+      {
+        "code": "CZE",
+        "name": "Czechia",
+        "count": 4,
+        "isHost": false
+      },
+      {
+        "code": "ARE",
+        "name": "United Arab Emirates",
+        "count": 4,
+        "isHost": false
+      },
+      {
+        "code": "IDN",
+        "name": "Indonesia",
+        "count": 3,
+        "isHost": false
+      },
+      {
+        "code": "JPN",
+        "name": "Japan",
+        "count": 3,
+        "isHost": false
+      },
+      {
+        "code": "PHL",
+        "name": "Philippines",
+        "count": 2,
+        "isHost": false
+      },
+      {
+        "code": "KOR",
+        "name": "South Korea",
+        "count": 2,
+        "isHost": false
+      },
+      {
+        "code": "IND",
+        "name": "India",
+        "count": 1,
+        "isHost": false
+      }
+    ],
+    "intlCount": 24,
+    "intlShare": 9.0,
     "institutions": 38,
+    "studentMetrics": {
+      "students": 56,
+      "studentShare": 20.9,
+      "studentTalks": 35,
+      "studentTalkRate": 62.5,
+      "nonStudents": 212,
+      "nonStudentTalks": 77,
+      "nonStudentTalkRate": 36.3
+    },
     "status": {
       "Student": 56,
       "Faculty & Researchers": 187,
       "Keynote & Invited": 25
     },
     "role": {
-      "Presenter": 109,
-      "Attendee": 159
+      "Presenter": 112,
+      "Attendee": 156
+    },
+    "roleDetailed": {
+      "Keynote Speaker": 23,
+      "Invited Speaker": 2,
+      "Contributed Presenter": 87,
+      "Attendee": 156
     },
     "academicProfile": {
       "Prof.": 21,
@@ -89,38 +162,245 @@
     "uniqueParticipants": 141,
     "retention": {
       "oneTime": 80,
-      "returning": 61
+      "returning": 61,
+      "distribution": [
+        {
+          "editions": 1,
+          "count": 80
+        },
+        {
+          "editions": 2,
+          "count": 27
+        },
+        {
+          "editions": 3,
+          "count": 14
+        },
+        {
+          "editions": 4,
+          "count": 8
+        },
+        {
+          "editions": 5,
+          "count": 12
+        }
+      ]
     },
     "trend": [
       {
         "year": "CYAT 2018",
         "presenters": 22,
         "attendees": 31,
-        "total": 53
+        "total": 53,
+        "countries": 2,
+        "intlCount": 1,
+        "intlShare": 1.9,
+        "students": 19,
+        "studentShare": 35.8,
+        "studentTalks": 14,
+        "studentTalkRate": 73.7,
+        "newcomers": 53,
+        "returning": 0,
+        "isBaseline": true
       },
       {
         "year": "ICYAT 2023",
         "presenters": 19,
         "attendees": 35,
-        "total": 54
+        "total": 54,
+        "countries": 4,
+        "intlCount": 3,
+        "intlShare": 5.6,
+        "students": 8,
+        "studentShare": 14.8,
+        "studentTalks": 2,
+        "studentTalkRate": 25.0,
+        "newcomers": 27,
+        "returning": 27,
+        "isBaseline": false
       },
       {
         "year": "ICYAT 2024",
         "presenters": 24,
         "attendees": 38,
-        "total": 62
+        "total": 62,
+        "countries": 5,
+        "intlCount": 4,
+        "intlShare": 6.5,
+        "students": 8,
+        "studentShare": 12.9,
+        "studentTalks": 6,
+        "studentTalkRate": 75.0,
+        "newcomers": 22,
+        "returning": 40,
+        "isBaseline": false
       },
       {
         "year": "ICYAT 2025",
         "presenters": 20,
         "attendees": 29,
-        "total": 49
+        "total": 49,
+        "countries": 6,
+        "intlCount": 5,
+        "intlShare": 10.2,
+        "students": 6,
+        "studentShare": 12.2,
+        "studentTalks": 5,
+        "studentTalkRate": 83.3,
+        "newcomers": 18,
+        "returning": 31,
+        "isBaseline": false
       },
       {
         "year": "ICYAT 2026",
-        "presenters": 24,
-        "attendees": 26,
-        "total": 50
+        "presenters": 27,
+        "attendees": 23,
+        "total": 50,
+        "countries": 8,
+        "intlCount": 11,
+        "intlShare": 22.0,
+        "students": 15,
+        "studentShare": 30.0,
+        "studentTalks": 8,
+        "studentTalkRate": 53.3,
+        "newcomers": 21,
+        "returning": 29,
+        "isBaseline": false
+      }
+    ],
+    "allKeynotes": [
+      {
+        "prefix": "Prof. Dr.",
+        "name": "Klaus Denecke",
+        "affiliation": "University of Potsdam",
+        "countryCode": "DEU",
+        "countryName": "Germany",
+        "years": [
+          "2018",
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "count": 4
+      },
+      {
+        "prefix": "Asst. Prof. Dr.",
+        "name": "Erkko Lehtonen",
+        "affiliation": "Khalifa University",
+        "countryCode": "ARE",
+        "countryName": "United Arab Emirates",
+        "years": [
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "count": 4
+      },
+      {
+        "prefix": "Prof. Dr.",
+        "name": "Josef Šlapal",
+        "affiliation": "Brno University of Technology",
+        "countryCode": "CZE",
+        "countryName": "Czechia",
+        "years": [
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "count": 4
+      },
+      {
+        "prefix": "Prof.",
+        "name": "Akihiro Yamamura",
+        "affiliation": "Akita University",
+        "countryCode": "JPN",
+        "countryName": "Japan",
+        "years": [
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "count": 3
+      },
+      {
+        "prefix": "Assoc. Prof.",
+        "name": "Tiang Poomsa-ard",
+        "affiliation": "Khon Kaen University",
+        "countryCode": "THA",
+        "countryName": "Thailand",
+        "years": [
+          "2018",
+          "2023"
+        ],
+        "count": 2
+      },
+      {
+        "prefix": "Prof.",
+        "name": "Thawhat Changphas",
+        "affiliation": "Khon Kaen University",
+        "countryCode": "THA",
+        "countryName": "Thailand",
+        "years": [
+          "2026"
+        ],
+        "count": 1
+      },
+      {
+        "prefix": "Assoc. Prof.",
+        "name": "Somphong Jitman",
+        "affiliation": "Silpakorn University, Sanam Chandra Palace Campus",
+        "countryCode": "THA",
+        "countryName": "Thailand",
+        "years": [
+          "2025"
+        ],
+        "count": 1
+      },
+      {
+        "prefix": "Assoc. Prof. Dr.",
+        "name": "Bundit Pibaljommee",
+        "affiliation": "Khon Kaen University",
+        "countryCode": "THA",
+        "countryName": "Thailand",
+        "years": [
+          "2026"
+        ],
+        "count": 1
+      },
+      {
+        "prefix": "Prof.",
+        "name": "Chawewan Ratanaprasert",
+        "affiliation": "Silpakorn University, Sanam Chandra Palace Campus",
+        "countryCode": "THA",
+        "countryName": "Thailand",
+        "years": [
+          "2018"
+        ],
+        "count": 1
+      },
+      {
+        "prefix": "Assoc. Prof.",
+        "name": "Teerapong Suksumran",
+        "affiliation": "Chiang Mai University",
+        "countryCode": "THA",
+        "countryName": "Thailand",
+        "years": [
+          "2025"
+        ],
+        "count": 1
+      },
+      {
+        "prefix": "Assoc. Prof. Dr.",
+        "name": "I Gede Adhitya Wisnu Wardhana",
+        "affiliation": "University of Mataram",
+        "countryCode": "IDN",
+        "countryName": "Indonesia",
+        "years": [
+          "2026"
+        ],
+        "count": 1
       }
     ]
   },
@@ -134,7 +414,32 @@
         "Germany",
         "Thailand"
       ],
+      "countryCounts": [
+        {
+          "code": "THA",
+          "name": "Thailand",
+          "count": 52,
+          "isHost": true
+        },
+        {
+          "code": "DEU",
+          "name": "Germany",
+          "count": 1,
+          "isHost": false
+        }
+      ],
+      "intlCount": 1,
+      "intlShare": 1.9,
       "institutions": 13,
+      "studentMetrics": {
+        "students": 19,
+        "studentShare": 35.8,
+        "studentTalks": 14,
+        "studentTalkRate": 73.7,
+        "nonStudents": 34,
+        "nonStudentTalks": 8,
+        "nonStudentTalkRate": 23.5
+      },
       "status": {
         "Student": 19,
         "Faculty & Researchers": 31,
@@ -142,6 +447,12 @@
       },
       "role": {
         "Presenter": 22,
+        "Attendee": 31
+      },
+      "roleDetailed": {
+        "Keynote Speaker": 3,
+        "Invited Speaker": 0,
+        "Contributed Presenter": 19,
         "Attendee": 31
       },
       "academicProfile": {
@@ -208,7 +519,10 @@
           "countryName": "Thailand"
         }
       ],
-      "invitedSpeakers": []
+      "invitedSpeakers": [],
+      "newcomers": 53,
+      "returning": 0,
+      "isBaseline": true
     },
     "ICYAT 2023": {
       "totalParticipants": 54,
@@ -221,7 +535,44 @@
         "Thailand",
         "United Arab Emirates"
       ],
+      "countryCounts": [
+        {
+          "code": "THA",
+          "name": "Thailand",
+          "count": 51,
+          "isHost": true
+        },
+        {
+          "code": "CZE",
+          "name": "Czechia",
+          "count": 1,
+          "isHost": false
+        },
+        {
+          "code": "JPN",
+          "name": "Japan",
+          "count": 1,
+          "isHost": false
+        },
+        {
+          "code": "ARE",
+          "name": "United Arab Emirates",
+          "count": 1,
+          "isHost": false
+        }
+      ],
+      "intlCount": 3,
+      "intlShare": 5.6,
       "institutions": 21,
+      "studentMetrics": {
+        "students": 8,
+        "studentShare": 14.8,
+        "studentTalks": 2,
+        "studentTalkRate": 25.0,
+        "nonStudents": 46,
+        "nonStudentTalks": 17,
+        "nonStudentTalkRate": 37.0
+      },
       "status": {
         "Student": 8,
         "Faculty & Researchers": 40,
@@ -229,6 +580,12 @@
       },
       "role": {
         "Presenter": 19,
+        "Attendee": 35
+      },
+      "roleDetailed": {
+        "Keynote Speaker": 4,
+        "Invited Speaker": 2,
+        "Contributed Presenter": 13,
         "Attendee": 35
       },
       "academicProfile": {
@@ -317,7 +674,10 @@
           "countryCode": "THA",
           "countryName": "Thailand"
         }
-      ]
+      ],
+      "newcomers": 27,
+      "returning": 27,
+      "isBaseline": false
     },
     "ICYAT 2024": {
       "totalParticipants": 62,
@@ -331,7 +691,50 @@
         "Thailand",
         "United Arab Emirates"
       ],
+      "countryCounts": [
+        {
+          "code": "THA",
+          "name": "Thailand",
+          "count": 58,
+          "isHost": true
+        },
+        {
+          "code": "CZE",
+          "name": "Czechia",
+          "count": 1,
+          "isHost": false
+        },
+        {
+          "code": "DEU",
+          "name": "Germany",
+          "count": 1,
+          "isHost": false
+        },
+        {
+          "code": "JPN",
+          "name": "Japan",
+          "count": 1,
+          "isHost": false
+        },
+        {
+          "code": "ARE",
+          "name": "United Arab Emirates",
+          "count": 1,
+          "isHost": false
+        }
+      ],
+      "intlCount": 4,
+      "intlShare": 6.5,
       "institutions": 22,
+      "studentMetrics": {
+        "students": 8,
+        "studentShare": 12.9,
+        "studentTalks": 6,
+        "studentTalkRate": 75.0,
+        "nonStudents": 54,
+        "nonStudentTalks": 18,
+        "nonStudentTalkRate": 33.3
+      },
       "status": {
         "Student": 8,
         "Faculty & Researchers": 50,
@@ -339,6 +742,12 @@
       },
       "role": {
         "Presenter": 24,
+        "Attendee": 38
+      },
+      "roleDetailed": {
+        "Keynote Speaker": 4,
+        "Invited Speaker": 0,
+        "Contributed Presenter": 20,
         "Attendee": 38
       },
       "academicProfile": {
@@ -412,7 +821,10 @@
           "countryName": "Japan"
         }
       ],
-      "invitedSpeakers": []
+      "invitedSpeakers": [],
+      "newcomers": 22,
+      "returning": 40,
+      "isBaseline": false
     },
     "ICYAT 2025": {
       "totalParticipants": 49,
@@ -427,7 +839,56 @@
         "Thailand",
         "United Arab Emirates"
       ],
+      "countryCounts": [
+        {
+          "code": "THA",
+          "name": "Thailand",
+          "count": 44,
+          "isHost": true
+        },
+        {
+          "code": "CZE",
+          "name": "Czechia",
+          "count": 1,
+          "isHost": false
+        },
+        {
+          "code": "DEU",
+          "name": "Germany",
+          "count": 1,
+          "isHost": false
+        },
+        {
+          "code": "JPN",
+          "name": "Japan",
+          "count": 1,
+          "isHost": false
+        },
+        {
+          "code": "KOR",
+          "name": "South Korea",
+          "count": 1,
+          "isHost": false
+        },
+        {
+          "code": "ARE",
+          "name": "United Arab Emirates",
+          "count": 1,
+          "isHost": false
+        }
+      ],
+      "intlCount": 5,
+      "intlShare": 10.2,
       "institutions": 18,
+      "studentMetrics": {
+        "students": 6,
+        "studentShare": 12.2,
+        "studentTalks": 5,
+        "studentTalkRate": 83.3,
+        "nonStudents": 43,
+        "nonStudentTalks": 15,
+        "nonStudentTalkRate": 34.9
+      },
       "status": {
         "Student": 6,
         "Faculty & Researchers": 37,
@@ -435,6 +896,12 @@
       },
       "role": {
         "Presenter": 20,
+        "Attendee": 29
+      },
+      "roleDetailed": {
+        "Keynote Speaker": 6,
+        "Invited Speaker": 0,
+        "Contributed Presenter": 14,
         "Attendee": 29
       },
       "academicProfile": {
@@ -522,12 +989,15 @@
           "countryName": "Japan"
         }
       ],
-      "invitedSpeakers": []
+      "invitedSpeakers": [],
+      "newcomers": 18,
+      "returning": 31,
+      "isBaseline": false
     },
     "ICYAT 2026": {
       "totalParticipants": 50,
-      "presentations": 24,
-      "attendees": 26,
+      "presentations": 27,
+      "attendees": 23,
       "countries": 8,
       "countryNames": [
         "Czechia",
@@ -539,15 +1009,82 @@
         "Thailand",
         "United Arab Emirates"
       ],
+      "countryCounts": [
+        {
+          "code": "THA",
+          "name": "Thailand",
+          "count": 39,
+          "isHost": true
+        },
+        {
+          "code": "IDN",
+          "name": "Indonesia",
+          "count": 3,
+          "isHost": false
+        },
+        {
+          "code": "DEU",
+          "name": "Germany",
+          "count": 2,
+          "isHost": false
+        },
+        {
+          "code": "PHL",
+          "name": "Philippines",
+          "count": 2,
+          "isHost": false
+        },
+        {
+          "code": "CZE",
+          "name": "Czechia",
+          "count": 1,
+          "isHost": false
+        },
+        {
+          "code": "IND",
+          "name": "India",
+          "count": 1,
+          "isHost": false
+        },
+        {
+          "code": "KOR",
+          "name": "South Korea",
+          "count": 1,
+          "isHost": false
+        },
+        {
+          "code": "ARE",
+          "name": "United Arab Emirates",
+          "count": 1,
+          "isHost": false
+        }
+      ],
+      "intlCount": 11,
+      "intlShare": 22.0,
       "institutions": 24,
+      "studentMetrics": {
+        "students": 15,
+        "studentShare": 30.0,
+        "studentTalks": 8,
+        "studentTalkRate": 53.3,
+        "nonStudents": 35,
+        "nonStudentTalks": 19,
+        "nonStudentTalkRate": 54.3
+      },
       "status": {
         "Student": 15,
         "Faculty & Researchers": 29,
         "Keynote & Invited": 6
       },
       "role": {
-        "Presenter": 24,
-        "Attendee": 26
+        "Presenter": 27,
+        "Attendee": 23
+      },
+      "roleDetailed": {
+        "Keynote Speaker": 6,
+        "Invited Speaker": 0,
+        "Contributed Presenter": 21,
+        "Attendee": 23
       },
       "academicProfile": {
         "Prof.": 3,
@@ -634,7 +1171,10 @@
           "countryName": "Indonesia"
         }
       ],
-      "invitedSpeakers": []
+      "invitedSpeakers": [],
+      "newcomers": 21,
+      "returning": 29,
+      "isBaseline": false
     }
   }
 }

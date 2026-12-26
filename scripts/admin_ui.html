@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICYAT Local Manager</title>
+  <style>
+    :root {
+      --brand: #C2673A;
+      --brand-dark: #964B26;
+      --brand-tint: #F7EEE6;
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --subtle: #F6F1EB;
+      --border: #E6DDD3;
+      --ink: #1F1A17;
+      --ink-2: #4E443C;
+      --muted: #706357;
+      --sage: #4A7454;
+      --sage-tint: #EEF5EF;
+      --danger: #B23A2E;
+      --danger-tint: #FCECEB;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 64px; flex-wrap: wrap; padding: 10px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.08rem; }
+    .badge-local {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      padding: 3px 9px; border-radius: 999px; background: var(--sage-tint); color: var(--sage);
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid transparent; background: transparent; color: var(--ink-2);
+      padding: 8px 14px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn:hover { background: var(--subtle); color: var(--brand-dark); }
+    .tab-btn.active { background: var(--brand-tint); color: var(--brand-dark); border-color: rgba(194,103,58,.25); }
+
+    main { padding: 26px 0 60px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(31,26,23,.04);
+    }
+    h1, h2, h3 { margin: 0 0 10px; line-height: 1.25; }
+    h2 { font-size: 1.2rem; }
+    h3 { font-size: 1rem; }
+    p.muted { color: var(--muted); font-size: 0.9rem; margin: 0 0 14px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 780px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink-2); margin-bottom: 4px; }
+    input[type="text"], input[type="number"], input[type="url"], select, textarea {
+      width: 100%; padding: 8px 11px; border: 1px solid var(--border);
+      border-radius: 8px; font: inherit; font-size: 0.9rem; background: #fff; color: var(--ink);
+    }
+    input:focus, select:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px;
+      border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--ink-2);
+      font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--brand); color: var(--brand-dark); background: var(--brand-tint); }
+    .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+    .btn-danger { color: var(--danger); border-color: rgba(178,58,46,.3); }
+    .btn-danger:hover { background: var(--danger-tint); border-color: var(--danger); color: var(--danger); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    .row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .dropzone {
+      border: 2px dashed #D5C7B8; border-radius: var(--radius); padding: 28px 20px;
+      text-align: center; background: var(--bg); cursor: pointer; transition: border-color .15s, background .15s;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--brand); background: var(--brand-tint); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; max-height: 460px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; text-align: left; }
+    th {
+      position: sticky; top: 0; background: var(--subtle); color: var(--ink-2);
+      padding: 9px 12px; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--border); z-index: 2;
+    }
+    td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: var(--bg); }
+
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.76rem;
+      font-weight: 600; background: var(--subtle); color: var(--ink-2);
+    }
+    .pill-brand { background: var(--brand-tint); color: var(--brand-dark); }
+    .pill-sage { background: var(--sage-tint); color: var(--sage); }
+
+    .fuzzy-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; border: 1px solid rgba(194,103,58,.3); background: var(--brand-tint);
+      border-radius: 8px; margin-bottom: 8px; font-size: 0.88rem;
+    }
+    .fuzzy-item label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 500; cursor: pointer; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 99;
+      background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 500; box-shadow: 0 8px 24px rgba(0,0,0,.2);
+      display: none;
+    }
+    .toast.show { display: block; }
+    .toast.error { background: var(--danger); }
+
+    .kpi-mini {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px;
+    }
+    .kpi-mini strong { display: block; font-size: 1.5rem; color: var(--brand-dark); }
+    .kpi-mini span { font-size: 0.8rem; color: var(--muted); }
+
+    pre.cmd {
+      background: #1F1A17; color: #F2E6D8; padding: 14px 16px; border-radius: 8px;
+      overflow-x: auto; font-size: 0.85rem; margin: 10px 0 0;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">
+        <span>ICYAT Local Manager</span>
+        <span class="badge-local">Localhost Only</span>
+      </div>
+      <nav class="tabs" aria-label="Admin sections">
+        <button type="button" class="tab-btn active" data-tab="import">1. Smart Import (CSV / Excel)</button>
+        <button type="button" class="tab-btn" data-tab="participants">2. Participants</button>
+        <button type="button" class="tab-btn" data-tab="site">3. Annual Site &amp; Committees</button>
+        <button type="button" class="tab-btn" data-tab="publish">4. Preview &amp; Publish</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- TAB 1: SMART IMPORT -->
+    <section id="tab-import" class="panel active">
+      <div class="card">
+        <h2>Import Registration File from Any Host University</h2>
+        <p class="muted">
+          Upload any <code>.csv</code>, <code>.tsv</code>, or <code>.xlsx</code> file regardless of how the host structured their registration form. You can map columns, normalize status/talk labels, and fix fuzzy name or institution typos before saving.
+        </p>
+
+        <div class="grid-3" style="margin-bottom: 14px;">
+          <div>
+            <label for="imp-edition">Conference Edition Label</label>
+            <input id="imp-edition" type="text" placeholder="e.g. ICYAT 2027" value="ICYAT 2027">
+          </div>
+          <div>
+            <label for="imp-mode">If This Edition Already Exists</label>
+            <select id="imp-mode">
+              <option value="replace">Replace existing records for this edition</option>
+              <option value="append">Append to existing records</option>
+            </select>
+          </div>
+          <div>
+            <label for="imp-file">Choose CSV or Excel File</label>
+            <input id="imp-file" type="file" accept=".csv,.tsv,.xlsx,.xls">
+          </div>
+        </div>
+
+        <div id="imp-dropzone" class="dropzone">
+          <strong>Drop a host CSV / Excel file here</strong> or click to browse
+          <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">Supports Google Forms exports, Thai/English headers, split First/Last Name columns</div>
+        </div>
+      </div>
+
+      <!-- Step 2: Column & Value Mapping -->
+      <div id="imp-mapping-card" class="card hidden">
+        <div class="row-actions" style="justify-content: space-between; margin-bottom: 12px;">
+          <div>
+            <h2 style="margin:0;">Map Host Form Columns</h2>
+            <p class="muted" id="imp-file-meta" style="margin:2px 0 0;"></p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-run-preview">Preview &amp; Check Typos &rarr;</button>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 14px;">
+          <div>
+            <label for="map-name-mode">Name Column Format</label>
+            <select id="map-name-mode">
+              <option value="single">Single Full Name column</option>
+              <option value="split">Separate First Name + Last Name columns</option>
+            </select>
+          </div>
+          <div id="wrap-full-name">
+            <label for="map-full-name">Full Name Column *</label>
+            <select id="map-full-name"></select>
+          </div>
+          <div id="wrap-first-name" class="hidden">
+            <label for="map-first-name">First Name Column *</label>
+            <select id="map-first-name"></select>
+          </div>
+          <div id="wrap-last-name" class="hidden">
+            <label for="map-last-name">Last Name Column *</label>
+            <select id="map-last-name"></select>
+          </div>
+          <div>
+            <label for="map-affiliation">Institution / Affiliation *</label>
+            <select id="map-affiliation"></select>
+          </div>
+          <div>
+            <label for="map-prefix">Academic Title / Prefix (optional)</label>
+            <select id="map-prefix"></select>
+          </div>
+          <div>
+            <label for="map-country">Country (optional, default THA)</label>
+            <select id="map-country"></select>
+          </div>
+          <div>
+            <label for="map-status">Participant Status (optional)</label>
+            <select id="map-status"></select>
+          </div>
+          <div>
+            <label for="map-talk">Presenting / Talk Column (optional)</label>
+            <select id="map-talk"></select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div id="status-value-mapper" class="hidden">
+            <h3>Normalize Host Status Values</h3>
+            <div id="status-value-rows"></div>
+          </div>
+          <div id="talk-value-mapper" class="hidden">
+            <h3>Normalize Host Talk / Presentation Values</h3>
+            <div id="talk-value-rows"></div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 16px;">Sample Rows from Uploaded File</h3>
+        <div class="table-wrap" style="max-height: 220px;">
+          <table>
+            <thead id="sample-thead"></thead>
+            <tbody id="sample-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Step 3: Fuzzy Check & Commit -->
+      <div id="imp-preview-card" class="card hidden">
+        <div class="row-actions" style="justify-content: space-between; margin-bottom: 14px;">
+          <div>
+            <h2 style="margin:0;">Review &amp; Fix Typos Before Saving</h2>
+            <p class="muted" id="imp-preview-summary" style="margin:2px 0 0;"></p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-commit-import">Import &amp; Rebuild Report</button>
+        </div>
+
+        <div id="fuzzy-alerts" class="hidden" style="margin-bottom: 16px;">
+          <h3>Possible Spelling Variations Detected</h3>
+          <p class="muted">Checked items will automatically match existing names/institutions so retention &amp; institution rankings stay accurate.</p>
+          <div id="fuzzy-list"></div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Prefix</th>
+                <th>Name</th>
+                <th>Affiliation</th>
+                <th>Country</th>
+                <th>Status</th>
+                <th>Talk</th>
+              </tr>
+            </thead>
+            <tbody id="preview-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PARTICIPANTS -->
+    <section id="tab-participants" class="panel">
+      <div class="card">
+        <div class="row-actions" style="justify-content: space-between; margin-bottom: 14px;">
+          <div>
+            <h2 style="margin:0;">Participant Database</h2>
+            <p class="muted" style="margin:2px 0 0;">Stored locally in <code>private_data/all_data.json</code> (gitignored). Public website only receives aggregated statistics &amp; keynote speakers.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-toggle-add">+ Add Participant</button>
+        </div>
+
+        <!-- Add / Edit Form -->
+        <div id="rec-form-wrap" class="card hidden" style="background: var(--bg); margin-bottom: 16px;">
+          <h3 id="rec-form-title">Add Participant</h3>
+          <input type="hidden" id="rec-edit-idx" value="-1">
+          <div class="grid-3">
+            <div>
+              <label for="rec-year">Edition *</label>
+              <input id="rec-year" type="text" list="dl-years" placeholder="ICYAT 2026">
+            </div>
+            <div>
+              <label for="rec-prefix">Academic Title</label>
+              <select id="rec-prefix"></select>
+            </div>
+            <div>
+              <label for="rec-name">Full Name *</label>
+              <input id="rec-name" type="text" list="dl-names" placeholder="Autocomplete from existing names">
+            </div>
+            <div>
+              <label for="rec-affil">Institution / Affiliation</label>
+              <input id="rec-affil" type="text" list="dl-affils" placeholder="Autocomplete from existing institutions">
+            </div>
+            <div>
+              <label for="rec-country">Country (ISO Code)</label>
+              <select id="rec-country"></select>
+            </div>
+            <div>
+              <label for="rec-status">Status</label>
+              <select id="rec-status"></select>
+            </div>
+            <div>
+              <label for="rec-talk">Presentation (Talk)?</label>
+              <select id="rec-talk">
+                <option value="No">No (Attendee)</option>
+                <option value="Yes">Yes (Presenter)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-actions" style="margin-top: 14px;">
+            <button type="button" class="btn btn-primary" id="btn-save-rec">Save Record &amp; Rebuild Report</button>
+            <button type="button" class="btn" id="btn-cancel-rec">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <div>
+            <label for="filter-year">Filter by Edition</label>
+            <select id="filter-year"></select>
+          </div>
+          <div>
+            <label for="filter-search">Search Name, Institution, or Country</label>
+            <input id="filter-search" type="text" placeholder="Type to search...">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Edition</th>
+                <th>Name</th>
+                <th>Institution</th>
+                <th>Country</th>
+                <th>Status</th>
+                <th>Talk</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="participants-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SITE & COMMITTEES -->
+    <section id="tab-site" class="panel">
+      <div class="card">
+        <div class="row-actions" style="justify-content: space-between; margin-bottom: 14px;">
+          <div>
+            <h2 style="margin:0;">Upcoming Conference</h2>
+            <p class="muted" style="margin:2px 0 0;">Automatically syncs the homepage spotlight card and edition counter.</p>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn" id="btn-rollover-year">Archive Upcoming &amp; Start Next Year &rarr;</button>
+            <button type="button" class="btn btn-primary" id="btn-save-site">Save &amp; Sync HTML</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div><label for="up-label">Edition Label</label><input id="up-label" type="text"></div>
+          <div><label for="up-edition">Edition Number</label><input id="up-edition" type="number"></div>
+          <div><label for="up-year">Year</label><input id="up-year" type="number"></div>
+          <div><label for="up-host">Host Institution</label><input id="up-host" type="text"></div>
+          <div><label for="up-location">Location</label><input id="up-location" type="text"></div>
+          <div><label for="up-dates">Dates (optional)</label><input id="up-dates" type="text" placeholder="e.g. March 24–26, 2027"></div>
+          <div style="grid-column: 1 / -1;"><label for="up-url">Official Website URL</label><input id="up-url" type="url"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-actions" style="justify-content: space-between; margin-bottom: 12px;">
+          <h2 style="margin:0;">Previous Conferences Archive (<span id="editions-count">0</span>)</h2>
+          <button type="button" class="btn btn-sm" id="btn-add-edition">+ Add Edition</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Year</th>
+                <th>Series</th>
+                <th>Host</th>
+                <th>Location &amp; Dates</th>
+                <th>URL</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="editions-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-actions" style="justify-content: space-between; margin-bottom: 12px;">
+          <h2 style="margin:0;">Committees</h2>
+          <div class="row-actions">
+            <select id="comm-select" style="width: auto;">
+              <option value="advisory">Advisory Committee</option>
+              <option value="international">International Committee</option>
+              <option value="academic">Academic Committee</option>
+            </select>
+            <button type="button" class="btn btn-sm" id="btn-add-member">+ Add Member</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Affiliation</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="committee-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PREVIEW & PUBLISH -->
+    <section id="tab-publish" class="panel">
+      <div class="card">
+        <h2>Site Status &amp; Local Preview</h2>
+        <div class="grid-4" id="publish-kpis" style="margin: 14px 0 18px;"></div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary" id="btn-rebuild-all">Rebuild All Stats &amp; Sync HTML</button>
+          <a class="btn" href="/preview/index.html" target="_blank">Preview Home &nearr;</a>
+          <a class="btn" href="/preview/previous-conf.html" target="_blank">Preview Previous Conferences &nearr;</a>
+          <a class="btn" href="/preview/conf-report.html" target="_blank">Preview Conference Report &nearr;</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Publish Updates to icyat.net</h2>
+        <p class="muted">
+          <code>private_data/all_data.json</code> is protected by <code>.gitignore</code> and will never be uploaded. Only public HTML, CSS, and aggregated <code>data/report_stats.json</code> are committed.
+        </p>
+        <pre class="cmd">git status
+git add index.html previous-conf.html conf-report.html data/site_data.json data/report_stats.json
+git commit -m "Update ICYAT conference data"
+git push</pre>
+      </div>
+    </section>
+  </main>
+
+  <datalist id="dl-names"></datalist>
+  <datalist id="dl-affils"></datalist>
+  <datalist id="dl-years"></datalist>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    let STATE = null;
+    let IMPORT_RAW = null;
+    let IMPORT_PREVIEW = null;
+
+    function toast(msg, isErr = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast show' + (isErr ? ' error' : '');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 3600);
+    }
+
+    async function api(path, body = null) {
+      const opts = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {};
+      const res = await fetch(path, opts);
+      const data = await res.json();
+      if (!res.ok || data.ok === false) throw new Error(data.error || 'Request failed');
+      return data;
+    }
+
+    // Navigation tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    async function loadState() {
+      STATE = await api('/api/state');
+      populateDatalists();
+      populateParticipantControls();
+      renderParticipantsTable();
+      renderSiteEditor();
+      renderPublishSummary();
+    }
+
+    function populateDatalists() {
+      const fill = (id, arr) => {
+        const dl = document.getElementById(id);
+        dl.textContent = '';
+        arr.forEach(v => { const o = document.createElement('option'); o.value = v; dl.appendChild(o); });
+      };
+      fill('dl-names', STATE.meta.knownNames);
+      fill('dl-affils', STATE.meta.knownAffils);
+      fill('dl-years', STATE.meta.years);
+    }
+
+    function populateParticipantControls() {
+      const fillSel = (id, items, mapFn) => {
+        const sel = document.getElementById(id);
+        sel.textContent = '';
+        items.forEach(item => {
+          const [val, label] = mapFn(item);
+          const o = document.createElement('option');
+          o.value = val; o.textContent = label;
+          sel.appendChild(o);
+        });
+      };
+      fillSel('rec-prefix', STATE.meta.prefixes, x => [x, x]);
+      fillSel('rec-status', STATE.meta.statuses, x => [x, x]);
+      const countryEntries = Object.entries(STATE.meta.countries).sort((a, b) => a[1].localeCompare(b[1]));
+      fillSel('rec-country', countryEntries, ([code, name]) => [code, `${name} (${code})`]);
+      document.getElementById('rec-country').value = 'THA';
+
+      const prevFilter = document.getElementById('filter-year').value || 'All';
+      fillSel('filter-year', ['All', ...STATE.meta.years], y => [y, y === 'All' ? 'All Editions' : y]);
+      document.getElementById('filter-year').value = prevFilter;
+    }
+
+    // ==================== TAB 1: SMART IMPORT ====================
+    const dropzone = document.getElementById('imp-dropzone');
+    const fileInput = document.getElementById('imp-file');
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('drag'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+    dropzone.addEventListener('drop', e => {
+      e.preventDefault(); dropzone.classList.remove('drag');
+      if (e.dataTransfer.files[0]) handleFileUpload(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => { if (fileInput.files[0]) handleFileUpload(fileInput.files[0]); });
+
+    function handleFileUpload(file) {
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const b64 = reader.result.split(',')[1];
+        try {
+          IMPORT_RAW = await api('/api/import/parse', { filename: file.name, contentBase64: b64 });
+          document.getElementById('imp-file-meta').textContent = `${file.name} · ${IMPORT_RAW.rowCount} rows · ${IMPORT_RAW.headers.length} columns detected`;
+          setupMappingUI();
+          document.getElementById('imp-mapping-card').classList.remove('hidden');
+          document.getElementById('imp-preview-card').classList.add('hidden');
+          toast(`Loaded ${IMPORT_RAW.rowCount} rows from ${file.name}`);
+        } catch (err) {
+          toast('Failed to parse file: ' + err.message, true);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function fillColSelect(id, headers, selected, optional = true) {
+      const sel = document.getElementById(id);
+      sel.textContent = '';
+      if (optional) {
+        const o = document.createElement('option'); o.value = ''; o.textContent = '— Not present / Skip —';
+        sel.appendChild(o);
+      }
+      headers.forEach(h => {
+        const o = document.createElement('option'); o.value = h; o.textContent = h;
+        if (h === selected) o.selected = true;
+        sel.appendChild(o);
+      });
+    }
+
+    function toggleNameMode() {
+      const split = document.getElementById('map-name-mode').value === 'split';
+      document.getElementById('wrap-full-name').classList.toggle('hidden', split);
+      document.getElementById('wrap-first-name').classList.toggle('hidden', !split);
+      document.getElementById('wrap-last-name').classList.toggle('hidden', !split);
+    }
+    document.getElementById('map-name-mode').addEventListener('change', toggleNameMode);
+
+    function setupMappingUI() {
+      const h = IMPORT_RAW.headers;
+      const g = IMPORT_RAW.guessedMapping;
+      document.getElementById('map-name-mode').value = g.name_mode || 'single';
+      toggleNameMode();
+
+      fillColSelect('map-full-name', h, g.full_name, true);
+      fillColSelect('map-first-name', h, g.first_name, true);
+      fillColSelect('map-last-name', h, g.last_name, true);
+      fillColSelect('map-affiliation', h, g.affiliation, true);
+      fillColSelect('map-prefix', h, g.prefix, true);
+      fillColSelect('map-country', h, g.country, true);
+      fillColSelect('map-status', h, g.status, true);
+      fillColSelect('map-talk', h, g.talk, true);
+
+      renderValueMapper('status-value-mapper', 'status-value-rows', IMPORT_RAW.guessedStatusMap, STATE.meta.statuses);
+      renderValueMapper('talk-value-mapper', 'talk-value-rows', IMPORT_RAW.guessedTalkMap, ['Yes', 'No']);
+
+      // Sample table
+      const thead = document.getElementById('sample-thead');
+      const tbody = document.getElementById('sample-tbody');
+      thead.textContent = ''; tbody.textContent = '';
+      const trh = document.createElement('tr');
+      h.forEach(col => { const th = document.createElement('th'); th.textContent = col; trh.appendChild(th); });
+      thead.appendChild(trh);
+      IMPORT_RAW.sampleRows.forEach(row => {
+        const tr = document.createElement('tr');
+        h.forEach(col => { const td = document.createElement('td'); td.textContent = row[col] || ''; tr.appendChild(td); });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderValueMapper(wrapId, rowsId, mapObj, options) {
+      const wrap = document.getElementById(wrapId);
+      const box = document.getElementById(rowsId);
+      box.textContent = '';
+      const entries = Object.entries(mapObj || {});
+      if (entries.length === 0) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      entries.forEach(([rawVal, guessed]) => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-bottom:6px;';
+        const lbl = document.createElement('span');
+        lbl.style.fontSize = '0.84rem';
+        lbl.textContent = rawVal === '' ? '(blank)' : rawVal;
+        const sel = document.createElement('select');
+        sel.dataset.raw = rawVal;
+        options.forEach(opt => {
+          const o = document.createElement('option'); o.value = opt; o.textContent = opt;
+          if (opt === guessed) o.selected = true;
+          sel.appendChild(o);
+        });
+        row.appendChild(lbl); row.appendChild(sel);
+        box.appendChild(row);
+      });
+    }
+
+    document.getElementById('map-status').addEventListener('change', async e => {
+      const res = await api('/api/import/values', { rows: IMPORT_RAW.rows, column: e.target.value, kind: 'status' });
+      renderValueMapper('status-value-mapper', 'status-value-rows', res.values, STATE.meta.statuses);
+    });
+    document.getElementById('map-talk').addEventListener('change', async e => {
+      const res = await api('/api/import/values', { rows: IMPORT_RAW.rows, column: e.target.value, kind: 'talk' });
+      renderValueMapper('talk-value-mapper', 'talk-value-rows', res.values, ['Yes', 'No']);
+    });
+
+    function collectValueMap(rowsId) {
+      const out = {};
+      document.querySelectorAll(`#${rowsId} select`).forEach(sel => { out[sel.dataset.raw] = sel.value; });
+      return out;
+    }
+
+    document.getElementById('btn-run-preview').addEventListener('click', async () => {
+      const edition = document.getElementById('imp-edition').value.trim();
+      if (!edition) return toast('Please enter an edition label (e.g. ICYAT 2027).', true);
+      const mapping = {
+        name_mode: document.getElementById('map-name-mode').value,
+        full_name: document.getElementById('map-full-name').value,
+        first_name: document.getElementById('map-first-name').value,
+        last_name: document.getElementById('map-last-name').value,
+        affiliation: document.getElementById('map-affiliation').value,
+        prefix: document.getElementById('map-prefix').value,
+        country: document.getElementById('map-country').value,
+        status: document.getElementById('map-status').value,
+        talk: document.getElementById('map-talk').value,
+      };
+      try {
+        IMPORT_PREVIEW = await api('/api/import/preview', {
+          edition,
+          rows: IMPORT_RAW.rows,
+          mapping,
+          statusMap: collectValueMap('status-value-rows'),
+          talkMap: collectValueMap('talk-value-rows'),
+        });
+        renderImportPreview();
+      } catch (err) {
+        toast('Preview failed: ' + err.message, true);
+      }
+    });
+
+    function renderImportPreview() {
+      const s = IMPORT_PREVIEW.summary;
+      document.getElementById('imp-preview-summary').textContent =
+        `Ready to import ${s.total} participants (${s.presenters} presenters, ${s.students} students, ${s.countries} countries).`;
+
+      const fuzzyBox = document.getElementById('fuzzy-alerts');
+      const fuzzyList = document.getElementById('fuzzy-list');
+      fuzzyList.textContent = '';
+
+      const allSug = [
+        ...IMPORT_PREVIEW.nameSuggestions.map(x => ({ ...x, kind: 'name' })),
+        ...IMPORT_PREVIEW.affilSuggestions.map(x => ({ ...x, kind: 'affil' })),
+      ];
+      if (allSug.length > 0) {
+        fuzzyBox.classList.remove('hidden');
+        allSug.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'fuzzy-item';
+          const lbl = document.createElement('label');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = true;
+          cb.dataset.kind = item.kind; cb.dataset.raw = item.raw; cb.dataset.suggested = item.suggested;
+          const txt = document.createElement('span');
+          txt.textContent = `[${item.kind === 'name' ? 'Name' : 'Institution'}] "${item.raw}"  →  "${item.suggested}"`;
+          lbl.appendChild(cb); lbl.appendChild(txt);
+          const badge = document.createElement('span');
+          badge.className = 'pill pill-brand';
+          badge.textContent = Math.round(item.score * 100) + '% match';
+          div.appendChild(lbl); div.appendChild(badge);
+          fuzzyList.appendChild(div);
+        });
+      } else {
+        fuzzyBox.classList.add('hidden');
+      }
+
+      const tbody = document.getElementById('preview-tbody');
+      tbody.textContent = '';
+      IMPORT_PREVIEW.rows.forEach(r => {
+        const tr = document.createElement('tr');
+        [r.prefix, r.name, r.affiliation, r.country, r.status, r.talk].forEach(val => {
+          const td = document.createElement('td'); td.textContent = val; tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      document.getElementById('imp-preview-card').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-commit-import').addEventListener('click', async () => {
+      const nameFixes = {}, affilFixes = {};
+      document.querySelectorAll('#fuzzy-list input[type="checkbox"]:checked').forEach(cb => {
+        if (cb.dataset.kind === 'name') nameFixes[cb.dataset.raw] = cb.dataset.suggested;
+        else affilFixes[cb.dataset.raw] = cb.dataset.suggested;
+      });
+      try {
+        const res = await api('/api/import/commit', {
+          edition: document.getElementById('imp-edition').value.trim(),
+          mode: document.getElementById('imp-mode').value,
+          rows: IMPORT_PREVIEW.rows,
+          nameFixes,
+          affilFixes,
+        });
+        toast(`Imported ${res.imported} records and rebuilt public report!`);
+        await loadState();
+      } catch (err) {
+        toast('Import failed: ' + err.message, true);
+      }
+    });
+
+    // ==================== TAB 2: PARTICIPANTS ====================
+    function renderParticipantsTable() {
+      const yr = document.getElementById('filter-year').value;
+      const q = document.getElementById('filter-search').value.trim().toLowerCase();
+      const tbody = document.getElementById('participants-tbody');
+      tbody.textContent = '';
+
+      STATE.records.forEach((r, idx) => {
+        if (yr && yr !== 'All' && r.year !== yr) return;
+        if (q && !`${r.name} ${r.affiliation} ${r.country} ${r.status}`.toLowerCase().includes(q)) return;
+
+        const tr = document.createElement('tr');
+        const cells = [
+          r.year,
+          (r.prefix && r.prefix !== 'No position' ? r.prefix + ' ' : '') + r.name,
+          r.affiliation,
+          r.country,
+          r.status,
+          r.talk,
+        ];
+        cells.forEach(c => { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); });
+
+        const tdAct = document.createElement('td');
+        tdAct.className = 'row-actions';
+        const btnEd = document.createElement('button');
+        btnEd.type = 'button'; btnEd.className = 'btn btn-sm'; btnEd.textContent = 'Edit';
+        btnEd.addEventListener('click', () => openRecForm(idx));
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button'; btnDel.className = 'btn btn-sm btn-danger'; btnDel.textContent = 'Delete';
+        btnDel.addEventListener('click', () => deleteRec(idx));
+        tdAct.appendChild(btnEd); tdAct.appendChild(btnDel);
+        tr.appendChild(tdAct);
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('filter-year').addEventListener('change', renderParticipantsTable);
+    document.getElementById('filter-search').addEventListener('input', renderParticipantsTable);
+
+    function openRecForm(idx = -1) {
+      document.getElementById('rec-form-wrap').classList.remove('hidden');
+      document.getElementById('rec-edit-idx').value = String(idx);
+      if (idx >= 0) {
+        const r = STATE.records[idx];
+        document.getElementById('rec-form-title').textContent = 'Edit Participant';
+        document.getElementById('rec-year').value = r.year;
+        document.getElementById('rec-prefix').value = r.prefix || 'No position';
+        document.getElementById('rec-name').value = r.name;
+        document.getElementById('rec-affil').value = r.affiliation;
+        document.getElementById('rec-country').value = r.country || 'THA';
+        document.getElementById('rec-status').value = r.status || 'Faculty Member';
+        document.getElementById('rec-talk').value = r.talk || 'No';
+      } else {
+        document.getElementById('rec-form-title').textContent = 'Add Participant';
+        document.getElementById('rec-year').value = STATE.meta.years[0] || 'ICYAT 2027';
+        document.getElementById('rec-prefix').value = 'No position';
+        document.getElementById('rec-name').value = '';
+        document.getElementById('rec-affil').value = '';
+        document.getElementById('rec-country').value = 'THA';
+        document.getElementById('rec-status').value = 'Faculty Member';
+        document.getElementById('rec-talk').value = 'No';
+      }
+    }
+
+    document.getElementById('btn-toggle-add').addEventListener('click', () => openRecForm(-1));
+    document.getElementById('btn-cancel-rec').addEventListener('click', () => document.getElementById('rec-form-wrap').classList.add('hidden'));
+
+    document.getElementById('btn-save-rec').addEventListener('click', async () => {
+      const idx = parseInt(document.getElementById('rec-edit-idx').value, 10);
+      const rec = {
+        id: idx >= 0 ? STATE.records[idx].id : `manual_${Date.now()}`,
+        year: document.getElementById('rec-year').value.trim(),
+        prefix: document.getElementById('rec-prefix').value,
+        name: document.getElementById('rec-name').value.trim(),
+        affiliation: document.getElementById('rec-affil').value.trim(),
+        country: document.getElementById('rec-country').value,
+        status: document.getElementById('rec-status').value,
+        talk: document.getElementById('rec-talk').value,
+      };
+      if (!rec.year || !rec.name) return toast('Edition and Name are required.', true);
+
+      const updated = [...STATE.records];
+      if (idx >= 0) updated[idx] = rec; else updated.push(rec);
+      try {
+        await api('/api/records/save', { records: updated });
+        document.getElementById('rec-form-wrap').classList.add('hidden');
+        toast('Saved record & rebuilt report!');
+        await loadState();
+      } catch (err) {
+        toast('Save failed: ' + err.message, true);
+      }
+    });
+
+    async function deleteRec(idx) {
+      const r = STATE.records[idx];
+      if (!confirm(`Delete ${r.name} (${r.year})?`)) return;
+      const updated = STATE.records.filter((_, i) => i !== idx);
+      await api('/api/records/save', { records: updated });
+      toast('Deleted record & rebuilt report.');
+      await loadState();
+    }
+
+    // ==================== TAB 3: SITE & COMMITTEES ====================
+    function renderSiteEditor() {
+      const up = STATE.site.upcoming || {};
+      document.getElementById('up-label').value = up.label || '';
+      document.getElementById('up-edition').value = up.edition || '';
+      document.getElementById('up-year').value = up.year || '';
+      document.getElementById('up-host').value = up.host || '';
+      document.getElementById('up-location').value = up.location || '';
+      document.getElementById('up-dates').value = up.dates || '';
+      document.getElementById('up-url').value = up.url || '';
+
+      renderEditionsTable();
+      renderCommitteeTable();
+    }
+
+    function renderEditionsTable() {
+      const eds = STATE.site.editions || [];
+      document.getElementById('editions-count').textContent = String(eds.length);
+      const tbody = document.getElementById('editions-tbody');
+      tbody.textContent = '';
+      eds.forEach((e, idx) => {
+        const tr = document.createElement('tr');
+        [
+          String(e.edition),
+          String(e.year),
+          e.series,
+          e.hostDisplay,
+          [e.location, e.dates].filter(Boolean).join(' · '),
+          e.url || '—',
+        ].forEach(val => { const td = document.createElement('td'); td.textContent = val; tr.appendChild(td); });
+
+        const tdAct = document.createElement('td');
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button'; btnDel.className = 'btn btn-sm btn-danger'; btnDel.textContent = 'Remove';
+        btnDel.addEventListener('click', () => {
+          if (!confirm(`Remove ${e.series} ${e.year}?`)) return;
+          STATE.site.editions.splice(idx, 1);
+          renderEditionsTable();
+        });
+        tdAct.appendChild(btnDel);
+        tr.appendChild(tdAct);
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('btn-rollover-year').addEventListener('click', () => {
+      const up = {
+        label: document.getElementById('up-label').value.trim(),
+        edition: parseInt(document.getElementById('up-edition').value, 10) || (STATE.site.editions.length + 1),
+        year: parseInt(document.getElementById('up-year').value, 10) || (new Date().getFullYear()),
+        host: document.getElementById('up-host').value.trim(),
+        location: document.getElementById('up-location').value.trim(),
+        dates: document.getElementById('up-dates').value.trim(),
+        url: document.getElementById('up-url').value.trim(),
+      };
+      if (!up.host) return toast('Fill in current upcoming host before archiving.', true);
+      if (!confirm(`Move ${up.label} into Previous Conferences and prepare ICYAT ${up.year + 1}?`)) return;
+
+      STATE.site.editions.unshift({
+        edition: up.edition,
+        year: up.year,
+        series: 'ICYAT',
+        reportKey: up.label,
+        hosts: [up.host],
+        hostDisplay: up.host,
+        location: up.location || 'Thailand',
+        dates: up.dates,
+        note: '',
+        url: up.url,
+        linkLabel: up.url ? 'Website' : '',
+      });
+      STATE.site.upcoming = {
+        label: `ICYAT ${up.year + 1}`,
+        edition: up.edition + 1,
+        year: up.year + 1,
+        host: '',
+        location: 'Thailand',
+        dates: '',
+        url: '',
+      };
+      renderSiteEditor();
+      toast(`Archived ${up.label}. Fill in ICYAT ${up.year + 1} details and click "Save & Sync HTML".`);
+    });
+
+    document.getElementById('btn-add-edition').addEventListener('click', () => {
+      const year = parseInt(prompt('Year (e.g. 2027):'), 10);
+      if (!year) return;
+      const host = prompt('Host University:') || '';
+      if (!host) return;
+      const location = prompt('Location (e.g. Chonburi, Thailand):', 'Thailand') || 'Thailand';
+      const dates = prompt('Dates (optional, e.g. March 24–26, 2027):', '') || '';
+      const url = prompt('Website URL (optional):', '') || '';
+      const maxEd = Math.max(0, ...STATE.site.editions.map(e => Number(e.edition) || 0));
+      STATE.site.editions.unshift({
+        edition: maxEd + 1,
+        year,
+        series: year >= 2019 ? 'ICYAT' : 'CYAT',
+        reportKey: `${year >= 2019 ? 'ICYAT' : 'CYAT'} ${year}`,
+        hosts: [host],
+        hostDisplay: host,
+        location,
+        dates,
+        note: '',
+        url,
+        linkLabel: url ? 'Website' : '',
+      });
+      renderEditionsTable();
+    });
+
+    function renderCommitteeTable() {
+      const key = document.getElementById('comm-select').value;
+      const list = (STATE.site.committees && STATE.site.committees[key]) || [];
+      const tbody = document.getElementById('committee-tbody');
+      tbody.textContent = '';
+      list.forEach((m, idx) => {
+        const tr = document.createElement('tr');
+        const tdN = document.createElement('td'); tdN.textContent = m.name;
+        const tdA = document.createElement('td'); tdA.textContent = m.affiliation;
+        const tdAct = document.createElement('td');
+        tdAct.className = 'row-actions';
+        const btnEd = document.createElement('button');
+        btnEd.type = 'button'; btnEd.className = 'btn btn-sm'; btnEd.textContent = 'Edit';
+        btnEd.addEventListener('click', () => {
+          const newName = prompt('Member Name:', m.name);
+          if (newName === null) return;
+          const newAffil = prompt('Affiliation:', m.affiliation);
+          if (newAffil === null) return;
+          list[idx] = { name: newName.trim(), affiliation: newAffil.trim() };
+          renderCommitteeTable();
+        });
+        const btnDel = document.createElement('button');
+        btnDel.type = 'button'; btnDel.className = 'btn btn-sm btn-danger'; btnDel.textContent = 'Remove';
+        btnDel.addEventListener('click', () => {
+          if (!confirm(`Remove ${m.name}?`)) return;
+          list.splice(idx, 1);
+          renderCommitteeTable();
+        });
+        tdAct.appendChild(btnEd); tdAct.appendChild(btnDel);
+        tr.appendChild(tdN); tr.appendChild(tdA); tr.appendChild(tdAct);
+        tbody.appendChild(tr);
+      });
+    }
+    document.getElementById('comm-select').addEventListener('change', renderCommitteeTable);
+
+    document.getElementById('btn-add-member').addEventListener('click', () => {
+      const key = document.getElementById('comm-select').value;
+      const name = prompt('Member Full Name:');
+      if (!name || !name.trim()) return;
+      const affiliation = prompt('Institution / Affiliation:') || '';
+      STATE.site.committees[key].push({ name: name.trim(), affiliation: affiliation.trim() });
+      renderCommitteeTable();
+    });
+
+    document.getElementById('btn-save-site').addEventListener('click', async () => {
+      STATE.site.upcoming = {
+        label: document.getElementById('up-label').value.trim(),
+        edition: parseInt(document.getElementById('up-edition').value, 10) || 20,
+        year: parseInt(document.getElementById('up-year').value, 10) || 2027,
+        host: document.getElementById('up-host').value.trim(),
+        location: document.getElementById('up-location').value.trim(),
+        dates: document.getElementById('up-dates').value.trim(),
+        url: document.getElementById('up-url').value.trim(),
+      };
+      try {
+        await api('/api/site/save', { site: STATE.site });
+        toast('Saved site_data.json & synced index.html + previous-conf.html!');
+        await loadState();
+      } catch (err) {
+        toast('Save failed: ' + err.message, true);
+      }
+    });
+
+    // ==================== TAB 4: PUBLISH ====================
+    function renderPublishSummary() {
+      const ov = (STATE.stats && STATE.stats.overview) || {};
+      const box = document.getElementById('publish-kpis');
+      box.textContent = '';
+      const items = [
+        [String(STATE.records.length), 'Total Records in Local DB'],
+        [String(ov.uniqueParticipants || 0), 'Unique Participants'],
+        [String((STATE.site.editions || []).length), 'Archived Editions'],
+        [STATE.site.upcoming ? STATE.site.upcoming.label : '—', 'Upcoming Conference'],
+      ];
+      items.forEach(([v, l]) => {
+        const d = document.createElement('div'); d.className = 'kpi-mini';
+        const st = document.createElement('strong'); st.textContent = v;
+        const sp = document.createElement('span'); sp.textContent = l;
+        d.appendChild(st); d.appendChild(sp);
+        box.appendChild(d);
+      });
+    }
+
+    document.getElementById('btn-rebuild-all').addEventListener('click', async () => {
+      try {
+        await api('/api/rebuild', {});
+        toast('Rebuilt data/report_stats.json & synced static HTML!');
+        await loadState();
+      } catch (err) {
+        toast('Rebuild failed: ' + err.message, true);
+      }
+    });
+
+    loadState().catch(err => toast('Failed to initialize: ' + err.message, true));
+  </script>
+</body>
+</html>
