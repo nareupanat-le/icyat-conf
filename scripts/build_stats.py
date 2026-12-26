@@ -302,7 +302,6 @@ def compute_slice(records: list[dict], top_n: int = 8) -> dict:
     keynotes = sort_speakers(
         [
             {
-                "prefix": "" if r["prefix"].lower() == "no position" else r["prefix"],
                 "name": r["name"],
                 "affiliation": r["affiliation"],
                 "countryCode": r["country"],
@@ -316,7 +315,6 @@ def compute_slice(records: list[dict], top_n: int = 8) -> dict:
     invited = sort_speakers(
         [
             {
-                "prefix": "" if r["prefix"].lower() == "no position" else r["prefix"],
                 "name": r["name"],
                 "affiliation": r["affiliation"],
                 "countryCode": r["country"],
@@ -443,7 +441,6 @@ def build_stats(records: list[dict]) -> dict:
                 if yr_str not in kn_years[key]:
                     kn_years[key].append(yr_str)
                 kn_latest[key] = {
-                    "prefix": "" if r["prefix"].lower() == "no position" else r["prefix"],
                     "name": r["name"],
                     "affiliation": r["affiliation"],
                     "countryCode": r["country"],
@@ -805,11 +802,21 @@ def sync_site_html(stats: dict | None = None) -> None:
 
 
 def main() -> None:
-    source = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else PRIVATE_JSON
+    args = [a for a in sys.argv[1:] if a != "--replace-all"]
+    replace_all = "--replace-all" in sys.argv[1:]
+    source = Path(args[0]).resolve() if args else PRIVATE_JSON
     if not source.exists():
         raise SystemExit(f"Source file not found: {source}")
 
-    cleaned = load_records(source)
+    incoming = load_records(source)
+
+    if source != PRIVATE_JSON and PRIVATE_JSON.exists() and not replace_all:
+        existing = load_records(PRIVATE_JSON)
+        incoming_years = {r["year"] for r in incoming}
+        kept = [r for r in existing if r["year"] not in incoming_years]
+        cleaned = kept + incoming
+    else:
+        cleaned = incoming
 
     PRIVATE_JSON.parent.mkdir(parents=True, exist_ok=True)
     with PRIVATE_JSON.open("w", encoding="utf-8") as f:

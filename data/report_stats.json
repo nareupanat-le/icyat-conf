@@ -270,7 +270,6 @@
     ],
     "allKeynotes": [
       {
-        "prefix": "Prof. Dr.",
         "name": "Klaus Denecke",
         "affiliation": "University of Potsdam",
         "countryCode": "DEU",
@@ -284,7 +283,6 @@
         "count": 4
       },
       {
-        "prefix": "Asst. Prof. Dr.",
         "name": "Erkko Lehtonen",
         "affiliation": "Khalifa University",
         "countryCode": "ARE",
@@ -298,7 +296,6 @@
         "count": 4
       },
       {
-        "prefix": "Prof. Dr.",
         "name": "Josef Šlapal",
         "affiliation": "Brno University of Technology",
         "countryCode": "CZE",
@@ -312,7 +309,6 @@
         "count": 4
       },
       {
-        "prefix": "Prof.",
         "name": "Akihiro Yamamura",
         "affiliation": "Akita University",
         "countryCode": "JPN",
@@ -325,7 +321,6 @@
         "count": 3
       },
       {
-        "prefix": "Assoc. Prof.",
         "name": "Tiang Poomsa-ard",
         "affiliation": "Khon Kaen University",
         "countryCode": "THA",
@@ -337,7 +332,6 @@
         "count": 2
       },
       {
-        "prefix": "Prof.",
         "name": "Thawhat Changphas",
         "affiliation": "Khon Kaen University",
         "countryCode": "THA",
@@ -348,7 +342,6 @@
         "count": 1
       },
       {
-        "prefix": "Assoc. Prof.",
         "name": "Somphong Jitman",
         "affiliation": "Silpakorn University, Sanam Chandra Palace Campus",
         "countryCode": "THA",
@@ -359,7 +352,6 @@
         "count": 1
       },
       {
-        "prefix": "Assoc. Prof. Dr.",
         "name": "Bundit Pibaljommee",
         "affiliation": "Khon Kaen University",
         "countryCode": "THA",
@@ -370,7 +362,6 @@
         "count": 1
       },
       {
-        "prefix": "Prof.",
         "name": "Chawewan Ratanaprasert",
         "affiliation": "Silpakorn University, Sanam Chandra Palace Campus",
         "countryCode": "THA",
@@ -381,7 +372,6 @@
         "count": 1
       },
       {
-        "prefix": "Assoc. Prof.",
         "name": "Teerapong Suksumran",
         "affiliation": "Chiang Mai University",
         "countryCode": "THA",
@@ -392,7 +382,6 @@
         "count": 1
       },
       {
-        "prefix": "Assoc. Prof. Dr.",
         "name": "I Gede Adhitya Wisnu Wardhana",
         "affiliation": "University of Mataram",
         "countryCode": "IDN",
@@ -498,21 +487,18 @@
       ],
       "keynotes": [
         {
-          "prefix": "Prof.",
           "name": "Klaus Denecke",
           "affiliation": "University of Potsdam",
           "countryCode": "DEU",
           "countryName": "Germany"
         },
         {
-          "prefix": "Assoc. Prof.",
           "name": "Tiang Poomsa-ard",
           "affiliation": "Khon Kaen University",
           "countryCode": "THA",
           "countryName": "Thailand"
         },
         {
-          "prefix": "Prof.",
           "name": "Chawewan Ratanaprasert",
           "affiliation": "Silpakorn University, Sanam Chandra Palace Campus",
           "countryCode": "THA",
@@ -631,28 +617,24 @@
       ],
       "keynotes": [
         {
-          "prefix": "Asst. Prof.",
           "name": "Erkko Lehtonen",
           "affiliation": "Khalifa University",
           "countryCode": "ARE",
           "countryName": "United Arab Emirates"
         },
         {
-          "prefix": "Assoc. Prof.",
           "name": "Tiang Poomsa-ard",
           "affiliation": "Khon Kaen University",
           "countryCode": "THA",
           "countryName": "Thailand"
         },
         {
-          "prefix": "Prof.",
           "name": "Josef Šlapal",
           "affiliation": "Brno University of Technology",
           "countryCode": "CZE",
           "countryName": "Czechia"
         },
         {
-          "prefix": "Prof.",
           "name": "Akihiro Yamamura",
           "affiliation": "Akita University",
           "countryCode": "JPN",
@@ -661,14 +643,12 @@
       ],
       "invitedSpeakers": [
         {
-          "prefix": "Dr.",
           "name": "Thodsaporn Kumduang",
           "affiliation": "Rajamangala University of Technology Rattanakosin",
           "countryCode": "THA",
           "countryName": "Thailand"
         },
         {
-          "prefix": "Asst. Prof.",
           "name": "Nareupanat Lekkoksung",
           "affiliation": "Rajamangala University of Technology Isan, Khon Kaen Campus",
           "countryCode": "THA",
@@ -793,28 +773,24 @@
       ],
       "keynotes": [
         {
-          "prefix": "Prof.",
           "name": "Klaus Denecke",
           "affiliation": "University of Potsdam",
           "countryCode": "DEU",
           "countryName": "Germany"
         },
         {
-          "prefix": "Asst. Prof.",
           "name": "Erkko Lehtonen",
           "affiliation": "Khalifa University",
           "countryCode": "ARE",
           "countryName": "United Arab Emirates"
         },
         {
-          "prefix": "Prof.",
           "name": "Josef Šlapal",
           "affiliation": "Brno University of Technology",
           "countryCode": "CZE",
           "countryName": "Czechia"
         },
         {
-          "prefix": "Prof.",
           "name": "Akihiro Yamamura",
           "affiliation": "Akita University",
           "countryCode": "JPN",
@@ -947,42 +923,36 @@
       ],
       "keynotes": [
         {
-          "prefix": "Prof.",
           "name": "Klaus Denecke",
           "affiliation": "University of Potsdam",
           "countryCode": "DEU",
           "countryName": "Germany"
         },
         {
-          "prefix": "Assoc. Prof.",
           "name": "Somphong Jitman",
           "affiliation": "Silpakorn University, Sanam Chandra Palace Campus",
           "countryCode": "THA",
           "countryName": "Thailand"
         },
         {
-          "prefix": "Asst. Prof.",
           "name": "Erkko Lehtonen",
           "affiliation": "Khalifa University",
           "countryCode": "ARE",
           "countryName": "United Arab Emirates"
         },
         {
-          "prefix": "Prof.",
           "name": "Josef Šlapal",
           "affiliation": "Brno University of Technology",
           "countryCode": "CZE",
           "countryName": "Czechia"
         },
         {
-          "prefix": "Assoc. Prof.",
           "name": "Teerapong Suksumran",
           "affiliation": "Chiang Mai University",
           "countryCode": "THA",
           "countryName": "Thailand"
         },
         {
-          "prefix": "Prof.",
           "name": "Akihiro Yamamura",
           "affiliation": "Akita University",
           "countryCode": "JPN",
@@ -1129,42 +1099,36 @@
       ],
       "keynotes": [
         {
-          "prefix": "Prof.",
           "name": "Thawhat Changphas",
           "affiliation": "Khon Kaen University",
           "countryCode": "THA",
           "countryName": "Thailand"
         },
         {
-          "prefix": "Prof. Dr.",
           "name": "Klaus Denecke",
           "affiliation": "University of Potsdam",
           "countryCode": "DEU",
           "countryName": "Germany"
         },
         {
-          "prefix": "Asst. Prof. Dr.",
           "name": "Erkko Lehtonen",
           "affiliation": "Khalifa University",
           "countryCode": "ARE",
           "countryName": "United Arab Emirates"
         },
         {
-          "prefix": "Assoc. Prof. Dr.",
           "name": "Bundit Pibaljommee",
           "affiliation": "Khon Kaen University",
           "countryCode": "THA",
           "countryName": "Thailand"
         },
         {
-          "prefix": "Prof. Dr.",
           "name": "Josef Šlapal",
           "affiliation": "Brno University of Technology",
           "countryCode": "CZE",
           "countryName": "Czechia"
         },
         {
-          "prefix": "Assoc. Prof. Dr.",
           "name": "I Gede Adhitya Wisnu Wardhana",
           "affiliation": "University of Mataram",
           "countryCode": "IDN",
