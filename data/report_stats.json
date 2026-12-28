@@ -1,7 +1,7 @@
 {
   "meta": {
     "coverage": "CYAT 2018 & ICYAT 2023–2026",
-    "note": "Country counts reflect institutional affiliation; independent researchers are excluded from institution counts. No conference was held during 2020–2022 (COVID-19), and participant records for CYAT 1996–2017 and ICYAT 2019 are not yet digitized.",
+    "note": "Country counts reflect institutional affiliation; independent researchers are excluded from institution counts. No conference was held during 2020–2022 (COVID-19), and participant records for earlier unarchived editions are not yet digitized.",
     "years": [
       "CYAT 2018",
       "ICYAT 2023",
@@ -9,7 +9,7 @@
       "ICYAT 2025",
       "ICYAT 2026"
     ],
-    "generatedAt": "2026-12-26"
+    "generatedAt": "2026-12-28"
   },
   "overview": {
     "presentations": 112,

@@ -1202,6 +1202,20 @@ main {
   flex-shrink: 0;
 }
 
+.chart-legend-swatch {
+  width: 12px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.chart-legend-line {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
 .chart-legend-val {
   color: var(--ink-muted);
   font-variant-numeric: tabular-nums;
@@ -1417,6 +1431,10 @@ main {
 }
 
 @media (max-width: 720px) {
+  .site-header {
+    position: static;
+  }
+
   .container {
     padding-inline: 16px;
   }

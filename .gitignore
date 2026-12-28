@@ -1,5 +1,8 @@
 .DS_Store
+*/.DS_Store
 __pycache__/
 *.pyc
+*.lock
+_studio/
 private_data/
 ICYAT_Database*.csv
